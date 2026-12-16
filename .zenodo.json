@@ -1,11 +1,28 @@
 {
-  "title": "DOSSIER NNN — @@TITLE@@",
-  "creators": [{"name": "@@NAME@@", "affiliation": "@@AFFILIATION@@"}],
-  "description": "@@ABSTRACT@@. An Open Dossier publication: executable claims under CI, published adversarial review, auto-DOI and auto-timestamped releases.",
+  "title": "Dossier HD-001 — Where Large Alphabets Pay: High-Dimensional Encodings for QKD and Fault-Tolerant Computing",
+  "creators": [
+    {
+      "name": "Ali-Khan, Irfan",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0008-9685-8197"
+    }
+  ],
+  "description": "Where high-dimensional (large-alphabet) quantum encodings actually pay off once every cost is counted: per-mode capacity, noise tolerance, detectors and send rate for quantum key distribution, and error scaling, thresholds and magic-state costs for qudit fault-tolerant computing. An Open Dossier publication: executable claims under CI, published adversarial review, auto-DOI and auto-timestamped releases.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "keywords": ["open dossier", "verified open research", "@@FIELD@@"],
-  "communities": [{"identifier": "open-dossier"}]
+  "keywords": [
+    "open dossier",
+    "verified open research",
+    "high-dimensional quantum key distribution",
+    "qudits",
+    "quantum error correction",
+    "fault-tolerant quantum computing"
+  ],
+  "communities": [
+    {
+      "identifier": "open-dossier"
+    }
+  ]
 }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DOSSIER NNN — @@TITLE@@ (Open Dossier)</title>
-<meta name="description" content="@@DESCRIPTION@@. A survey that explains itself.">
+<title>Dossier HD-001 — Where Large Alphabets Pay: High-Dimensional Encodings for QKD and Fault-Tolerant Computing (Open Dossier)</title>
+<meta name="description" content="Where high-dimensional (large-alphabet) quantum encodings actually pay off once every cost is counted: per-mode capacity, noise tolerance, detectors and send rate for quantum key distribution, and error scaling, thresholds and magic-state costs for qudit fault-tolerant computing. A survey that explains itself.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -362,7 +362,7 @@
   ol.phases b{display:block}
   ol.phases span{color:var(--ink2);font-size:14.5px}
   footer{margin-top:44px;padding:22px 0 56px;border-top:3px solid var(--ink);font-size:13.5px;color:var(--ink2)}
-  @media(max-width:560px){th:nth-child(1),td:nth-child(1){display:none}}
+  @media(max-width:560px){th:nth-child(1),td:nth-child(1){display:none} td.st{white-space:normal} td{overflow-wrap:anywhere}}
   table,.finding,ol.phases li{
     border-radius:var(--r-lg); overflow:hidden;
     background:linear-gradient(180deg,#ffffff,#f4f8f7);
@@ -387,84 +387,151 @@
 <body data-chrome="reading">
 <header>
   <div class="chrome">
-    <div class="eyebrow">An Open Dossier · <b>NNN</b></div>
+    <div class="eyebrow">An Open Dossier · <b>HD-001</b></div>
     <div class="cta">
       <a class="btn" href="index.html">The paper</a>
       <a class="btn primary" href="dossier.html">Audit trail</a>
       <a class="btn" href="lineage.html">Chapters</a>
-      <a class="btn" href="https://github.com/YOURUSER/YOURREPO/issues" target="_blank" rel="noopener">Contribute ↗</a>
+      <a class="btn" href="https://github.com/m4gr4th34/dossier-HD-001/issues" target="_blank" rel="noopener">Contribute ↗</a>
     </div>
     <div class="provenance" role="contentinfo" aria-label="Provenance and verification">
       <span class="pv-item"><span class="pv-k">Reading</span><span class="pv-v" id="pv-state">live tip</span></span>
       <a class="pv-item" id="pv-doi" href="#" target="_blank" rel="noopener"><span class="pv-k">Archived DOI</span><span class="pv-v" id="pv-doi-v">loading… ↗</span></a>
       <a class="pv-item" href="verify.html" target="_blank" rel="noopener"><span class="pv-k">Bitcoin timestamp</span><span class="pv-v">verify proof ↗</span></a>
-      <a class="pv-item" href="https://github.com/YOURUSER/YOURREPO" target="_blank" rel="noopener"><span class="pv-k">Source</span><span class="pv-v">full history ↗</span></a>
+      <a class="pv-item" href="https://github.com/m4gr4th34/dossier-HD-001" target="_blank" rel="noopener"><span class="pv-k">Source</span><span class="pv-v">full history ↗</span></a>
     </div>
     <div class="lineage-strip" id="lineageStrip" aria-label="Lineage"></div>
-    <h1>Audit Trail — @@TITLE@@</h1>
-    <div class="byline" id="byline">@@NAME@@ · companion verification record</div>
+    <h1>Audit Trail — Where Large Alphabets Pay</h1>
+    <div class="byline" id="byline">Irfan Ali-Khan — Independent Researcher · companion verification record for Chapter 1</div>
   </div>
 </header>
 <div class="wrap">
   <div class="statusbar">
-    <span class="chip"><span class="dot t"></span>avenues&nbsp;<b>N surveyed</b></span>
-    <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>N (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>N verified · N flagged</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>N resolved · N open</b></span>
-  </div>
-
-<!-- ============================================================
-     SURVEY-shaped audit trail. For a survey the citation audit is
-     the centrepiece (most verification weight sits there, since
-     there is no single headline number), so it leads. Red-team
-     findings follow. The pipeline is unchanged machinery.
-     ============================================================ -->
+  <span class="chip"><span class="dot g"></span>62 ledger rows VERIFIED</span>
+  <span class="chip"><span class="dot o"></span>6 OPEN-CAVEATED</span>
+  <span class="chip"><span class="dot o"></span>11 OPEN-UNVERIFIED</span>
+  <span class="chip"><span class="dot c"></span>1 REPORTED</span>
+  <span class="chip"><span class="dot v"></span>18 findings resolved · 4 open</span>
+</div>
 
 <section>
-  <div class="kicker violet">SOURCES — THE CENTREPIECE</div>
-  <h2>Citation audit</h2>
-  <p class="lede">In a survey, the citations carry the verification weight: every avenue stands on its sources, so every source is checked against the primary work or triangulated through three or more independent citing works. Interested-party sources (vendor roadmaps, press releases) are marked REPORTED, not verified — the provenance is the point.</p>
-  <table>
-    <thead><tr><th>#</th><th>Reference</th><th>Status</th></tr></thead>
-    <tbody id="cites"></tbody>
-  </table>
+  <div class="kicker teal">WHAT "VERIFIED" MEANS HERE</div>
+  <h2>How far to trust this draft</h2>
+  <p class="lede">Every source marked verified below was fetched by an automated reader, once or twice, and the claim was compared with what the page said. No person opened any source. Load-bearing numbers were re-read in a second pass (23 items: 3 corrected, 5 caveats) and, after the hostile review, in a third pass (17 items: 6 corrected). Preprints are marked as such: their reading is checked, but they are not peer reviewed. The page's console recomputes 38 arithmetic claims from declared inputs; it does not check the inputs or the models. Ledger: 80 rows in claim_ledger.csv.</p>
 </section>
-
 <section>
-  <div class="kicker coral">ADVERSARIAL REVIEW</div>
-  <h2>Red-team findings</h2>
-  <p class="lede">A hostile pass over the finished survey, published with it. Resolved findings were fixed before launch; open findings are stated as caveats in the avenues themselves.</p>
-
-  <!-- RESOLVED FINDING EXAMPLE -->
+  <div class="kicker teal">CITATION AUDIT</div>
+  <h2>Every source, and what was checked</h2>
+  <p class="lede">35 sources. Full plain-language summaries of what each showed are on the citation cards in the paper.</p>
+  <table><thead><tr><th>#</th><th>Reference</th><th>Status</th></tr></thead><tbody id="cites"></tbody></table>
+</section>
+<section>
+  <div class="kicker teal">RED TEAM · ROUND 1</div>
+  <h2>A hostile referee's findings, and what was done</h2>
+  <p class="lede">A fresh AI session, briefed as a hostile referee with the paper, the ledger, the constitution, the research notes and both model scripts, reran the models and checked load-bearing claims against primary sources. It found 14 major and 19 minor problems and advised against adopting the first draft. The central error was the mode count. The full report is in verification/redteam_round1.md.</p>
   <details class="finding resolved">
-    <summary><span class="tag res">RESOLVED</span>DESCRIBE WHAT WAS CAUGHT AND FIXED</summary>
-    <div class="body">What was wrong, how it was found, what was corrected. The catch is the point — this is armor, not embarrassment. (For a survey, common catches: an avenue mislabeled ESTABLISHED on an interested-party source; a forecast missing its signpost; a REPORTED item stated without its mundane explanation.)</div>
+    <summary><span class="tag res">RESOLVED</span>R1-1 · MAJOR · The mode count ignored polarisation</summary>
+    <div class="body">The first draft compared alphabets with polarisation qubits per time slot and called it per mode, so a qubit got two modes for the price of one. Counted properly, a four-letter alphabet ties a qubit per mode and three letters edge it, and the dossier&#x27;s own model gave four letters 1.13–1.16 times time-bin qubits on equal modes. The headline claim that the alphabet always loses on equal modes was withdrawn; sections 02 and 06, the thesis T1 and the first figure were rewritten.</div>
   </details>
-
-  <!-- OPEN FINDING EXAMPLE -->
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-2 · MAJOR · &#x27;Wins only while detectors saturate&#x27; contradicted the script</summary>
+    <div class="body">With ideal detectors the four-core alphabet still beat two qubit links on the same four detectors by 1.13–1.16 times. Both the ideal-detector and the 20 ns dead-time results are now reported (M2).</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-3 · MAJOR · The qubit comparator was measured at 9.5 dB, and &#x27;per pulse&#x27; was not a common unit</summary>
+    <div class="body">The 8.9 × 10⁻³ figure is Li 2023&#x27;s 50 km point at 9.5 dB. The comparison is now per mode (4.44 × 10⁻³ against 1.55 × 10⁻³, about 2.9 times; 2.6 times scaled to 10 dB), with the loss, clock and detector differences stated. The four-parallel-links figure of 5.8 times, which also gave the qubits four times the detectors, was dropped.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-4 · MAJOR · A ratio against Zahidy 2024 rested on an unconfirmed symbol rate</summary>
+    <div class="body">The 5.6 times comparison was removed; Zahidy 2024 is cited only for what it compared itself with.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-5 · MAJOR · Zhong 2015&#x27;s key holds only against collective Gaussian attacks</summary>
+    <div class="body">The page and the card now say so, and the energy-time card is OPEN-CAVEATED rather than ESTABLISHED; the dossier&#x27;s interpretation is labelled as its reading.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-6 · MAJOR · The &#x27;robustness is partly timing&#x27; claim was an untested inference, and same-paper evidence cut against it</summary>
+    <div class="body">Q14 is now OPEN-UNVERIFIED, and the page reports Ecker&#x27;s orbital-angular-momentum series, which shows dimension alone raising noise tolerance with no time slots involved.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-7 · MAJOR · A REPORTED funder claim was used as a premise</summary>
+    <div class="body">It was removed from the landscape, from forecast F2&#x27;s reasoning and from the toy model&#x27;s labels, and now sits alone in a walled register (section 12).</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-8 · MAJOR · ESTABLISHED cards leaned on claims that had not been re-read</summary>
+    <div class="body">Mirhosseini 2015, Marks 2017 and Campbell 2014 were re-read from primary sources in a second fact-check pass. Marks is no longer cited; the theory card cites only verified sources.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-9 · MAJOR · The Bulla 2023 claim was marked verified without a re-read, and its author list was wrong</summary>
+    <div class="body">The full text was re-read: positive key needed at least four letters, and more as dawn background rose. Authors and volume corrected (Q13b).</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-10 · MAJOR · The transmon curve was fitted to different data from those cited</summary>
+    <div class="body">The revised toy model fits both the native-gate data and the cited full-Clifford data and reports both; the full-Clifford fit loses at every d. The page&#x27;s description now matches the script output.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-11 · MAJOR · &#x27;Break-even at log2 d&#x27; promoted one sensitivity run to a rule</summary>
+    <div class="body">The model was rebuilt with continuous code distance and two explicit threshold assumptions at two qubit error rates. The page now reports a break-even range, about 1.5–3.3 times with no threshold gain and 1.9–8.7 times with rising thresholds across d = 3–16, rather than a rule.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-12 · MAJOR · Circuit-level, cost and magic-state literature was summarised selectively</summary>
+    <div class="body">Keppens 2025&#x27;s per-bit logical-error ratios favouring qudits (0.57–0.87) are reported; Godwood 2026 is scoped to its operator class and metric; the 2025 qutrit distillation result and Campbell 2014&#x27;s comparison with modern qubit codes replace the &#x27;2005 protocols&#x27; sentence; qubit magic-state cultivation is cited for balance. The fact-check found that the Sdim preprint, which the review called circuit-level, runs under perfect checks, so &#x27;the one circuit-level comparison&#x27; stands, with Sdim cited as code-capacity evidence.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-13 · MAJOR · Unverified claims were stated as flat fact</summary>
+    <div class="body">Section closers, the final line and the preprint statements were hedged to match their ledger status (conjecture, model or preprint).</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-14 · MAJOR · Forecasts F1 and F2 had loopholes</summary>
+    <div class="body">F1 now normalises per spatial mode and wavelength channel, requires composable finite-key security and names frozen comparators. F2 requires a gate acting on all d levels, measured as average gate fidelity by randomised benchmarking, and its estimate (now ~20%) no longer leans on the funder report.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-15 to R1-17 · MINOR · Author lists, identifiers and keys</summary>
+    <div class="body">Li 2023, Zhong 2015, Bulla 2023 and Liu 2023 author lists corrected from primary sources; venues and article numbers added for Keppens, Godwood and Mirhosseini; the unconfirmed journal name for dos Santos replaced by its DOI; the Wang key aligned.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-18 to R1-24 · MINOR · Baselines, scaling words and unlabelled choices</summary>
+    <div class="body">Anwar&#x27;s simulated qubit threshold (8.4%) replaces the hashing bound; noise tolerance described as bounded by 50%; error growth with d attributed to one free-space test, with fibre links&#x27; few-percent errors noted; the five-fold Ringbauer ratio dropped in favour of a stated uncertainty; Hrmo&#x27;s own &#x27;quadratic&#x27; wording and dimension-independent calibration added; the uncited qubit-gate benchmark removed; the bit-weighted GKP lifetime flagged as this dossier&#x27;s metric, with the device&#x27;s earlier 2.3 gain noted.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-25 to R1-27 · MINOR · Comparators and overclaims</summary>
+    <div class="body">The long-distance comparator is now point-to-point (Boaron 2018, 421 km), with twin-field kept separate; the abstract says the equal-resource test was modelled, not run; the console verdict now reads &#x27;the arithmetic is internally consistent (inputs and models are not checked)&#x27;.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1-28 to R1-33 · MINOR · Card wording, the energy-time model, forecast reasoning and missing work</summary>
+    <div class="body">Citation cards now state what each source showed; the near-tautological energy-time throughput model was removed; F3&#x27;s signpost requires a stabiliser code family at two or more distances and all forecasts carry reasoning; Chang 2026 (with its corrected scope: estimated key potential at d = 232, collective attacks, undefined unit) and Grünenfelder 2023 were added; quantum networks are named as outside the thesis.</div>
+  </details>
   <details class="finding">
-    <summary><span class="tag open">OPEN</span>DESCRIBE AN OPEN FINDING</summary>
-    <div class="body">What the risk is, why it's open, what would close it. If the author has made a deliberate choice to leave it open (per-claim waiver), state that here.</div>
+    <summary><span class="tag open">OPEN</span>OPEN · The revised chapter has not had a second hostile review</summary>
+    <div class="body">Round 1 found 14 major and 19 minor problems, all addressed above. The revision itself has not been attacked by a fresh referee. Expect further findings.</div>
   </details>
-
-  <!-- Add more findings as needed. Use class="finding resolved" for fixed ones. -->
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>OPEN · Human review not yet done</summary>
+    <div class="body">The author has not reviewed this draft. No claim on the page has been checked by a person. Forecasts F1–F3 are AI proposals awaiting his sign-off.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>OPEN · Model–measurement gap attributed to engineering by inference (M3)</summary>
+    <div class="body">The model gives four letters about +15% per mode; the field gives about three times less. The page attributes the gap to analyser loss, clock and phase stabilisation; that attribution has not been tested.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>OPEN · Verification debt</summary>
+    <div class="body">Zhou 2026&#x27;s fibre loss in dB was not found; whether Zhong 2015&#x27;s 20 km is total or per arm is ambiguous in its text; Bulla 2023&#x27;s per-dimension key rates appear only in figures; the Sivak 2023 volume and pages were not read from a primary source; Chang 2026 gives no fibre distance.</div>
+  </details>
 </section>
-
 <section>
   <div class="kicker teal">THE METHOD</div>
-  <h2>The Open Dossier pipeline</h2>
-  <p class="lede">The architecture that produced this record — reusable for every subsequent dossier.</p>
+  <h2>How this chapter was actually made</h2>
+  <p class="lede">All on 15 December 2026, in one session, by an AI system (Claude) directed by the author's research question.</p>
   <ol class="phases">
-    <li><b>Prior-art reconnaissance</b><span>Extract candidate novelty claims; search each one, its components, and combinations; produce the established / adjacent / open table.</span></li>
-    <li><b>Claim ledger</b><span>Every claim typed — CITE, NUM, DERIV, NOVEL, EST, FORECAST — routed to its mandated verifier. A FORECAST's verifier is its dated, falsifiable signpost.</span></li>
-    <li><b>Drafting</b><span>Survey written against the open ledger. Reproducibility section and AI-assistance disclosure are mandatory.</span></li>
-    <li><b>Mechanical verification</b><span>Consistency checks recomputed by script; every citation checked. Fail = fix the paper, never the tolerance.</span></li>
-    <li><b>Adversarial review</b><span>Fresh AI sessions briefed as hostile referees. Findings published RESOLVED or OPEN.</span></li>
-    <li><b>Human review</b><span>Consistency and reality checks on end results. Per-claim waiver allowed — at exactly one price: the label tells the truth.</span></li>
-    <li><b>Publication</b><span>Repo live → GitHub Pages → Zenodo DOI (auto) → OpenTimestamps (auto) → community review via issues.</span></li>
+    <li><b>Question</b><span>The author asked where high-dimensional encodings pay, for QKD and for fault-tolerant computing, and objected that time-domain alphabets lose send rate.</span></li>
+    <li><b>Two research passes in parallel</b><span>One on key distribution, one on qudit fault tolerance, each dating its numbers, marking measured, theory, model or claim, and listing what it could not verify. Raw notes are in expedition/.</span></li>
+    <li><b>Second pass</b><span>23 load-bearing numbers re-read from primary sources: 3 corrected, 5 caveats.</span></li>
+    <li><b>First draft and models</b><span>An equal-resource QKD model and a toy qudit surface-code model; 29 arithmetic checks.</span></li>
+    <li><b>Hostile review</b><span>14 major, 19 minor findings, including a wrong mode count that overturned the first draft's headline.</span></li>
+    <li><b>Third pass and revision</b><span>17 new or disputed sources checked (6 corrected); models rebuilt; thesis restated; 38 arithmetic checks.</span></li>
+    <li><b>Human review</b><span>Not yet done.</span></li>
   </ol>
 </section>
-
 
 <div class="publish-cta">
   <div class="pc-text">
@@ -490,16 +557,188 @@
 //               not independently reproduced — provenance, not a pass)
 // ---------------------------------------------------------------
 const cites = [
-  ["REF1", "Author et al. — Journal Vol, Page (Year)", "V"],
-  ["REF2", "Author et al. — Journal Vol, Page (Year)", "T"],
-  ["REF5", "Vendor roadmap / press release (Year)", "R"],
-  // add all your references here
+ [
+  "alikhan2007",
+  "Ali-Khan, Broadbent and Howell (2007) — Phys. Rev. Lett. 98, 060503 (2007), DOI 10.1103/PhysRevLett.98.060503",
+  "V"
+ ],
+ [
+  "pirandola2017",
+  "Pirandola, Laurenza, Ottaviani and Banchi (2017) — Nat. Commun. 8, 15043 (2017), DOI 10.1038/ncomms15043",
+  "V"
+ ],
+ [
+  "li2023",
+  "Li, Zhang, Tan, Lu, Liao, Huang et al., with Zhang, Peng, You, Xu and Pan (2023) — Nat. Photon. (2023), DOI 10.1038/s41566-023-01166-4, arXiv:2307.02364",
+  "V"
+ ],
+ [
+  "islam2017",
+  "Islam, Lim, Cahall, Kim and Gauthier (2017) — Sci. Adv. 3, e1701491 (2017), DOI 10.1126/sciadv.1701491",
+  "V"
+ ],
+ [
+  "sheridan2010",
+  "Sheridan and Scarani (2010) — Phys. Rev. A 82, 030301(R) (2010), arXiv:1003.5464",
+  "V"
+ ],
+ [
+  "sit2017",
+  "Sit, Bouchard, Fickler, Gagnon-Bischoff, Larocque, Heshami, Elser, Peuntinger, Günthner, Heim, Marquardt, Leuchs, Boyd and Karimi (2017) — Optica 4, 1006 (2017), DOI 10.1364/OPTICA.4.001006",
+  "V"
+ ],
+ [
+  "mirhosseini2015",
+  "Mirhosseini, Magaña-Loaiza, O’Sullivan, Rodenburg, Malik, Lavery, Padgett, Gauthier and Boyd (2015) — New J. Phys. 17, 033033 (2015), DOI 10.1088/1367-2630/17/3/033033, arXiv:1402.7113",
+  "V"
+ ],
+ [
+  "dossantos2026",
+  "dos Santos, Sawada, Villalba, Jara et al., with Walborn and Lima (2026) — DOI 10.1103/y779-t6ry (American Physical Society, 2026), arXiv:2606.04211",
+  "V"
+ ],
+ [
+  "zahidy2024",
+  "Zahidy, Ribezzo, De Lazzari, Vagniluca et al. (2024) — Nat. Commun. 15, 1651 (2024), DOI 10.1038/s41467-024-45876-x",
+  "V"
+ ],
+ [
+  "dalio2021",
+  "Da Lio, Cozzolino, Biagi et al. (2021) — npj Quantum Inf. (2021), DOI 10.1038/s41534-021-00398-y, arXiv:2103.05992",
+  "V"
+ ],
+ [
+  "zhou2026",
+  "Zhou, Zhou, Wu, Zeng, Yuan and Wang (2026) — arXiv:2603.12819 (2026)",
+  "P"
+ ],
+ [
+  "liu2023",
+  "Liu, Zhang, Jiang, Chen, Zhang, Pan et al., with Wang, Zhang and Pan (2023) — Phys. Rev. Lett. 130, 210801 (2023), DOI 10.1103/PhysRevLett.130.210801",
+  "V"
+ ],
+ [
+  "zhong2015",
+  "Zhong, Zhou, Horansky, Lee, Verma, Lita et al., with Shapiro and Wong (2015) — New J. Phys. 17, 022002 (2015), DOI 10.1088/1367-2630/17/2/022002",
+  "V"
+ ],
+ [
+  "ecker2019",
+  "Ecker, Bouchard, Bulla, Brandt, Kohout, Steinlechner, Fickler, Malik, Guryanova, Ursin and Huber (2019) — Phys. Rev. X 9, 041042 (2019), DOI 10.1103/PhysRevX.9.041042",
+  "V"
+ ],
+ [
+  "bulla2023",
+  "Bulla, Pivoluska, Hjorth, Kohout, Lang, Ecker, Neumann, Bittermann, Kindler, Huber, Bohmann and Ursin (2023) — Phys. Rev. X 13, 021001 (2023), DOI 10.1103/PhysRevX.13.021001, arXiv:2204.07536",
+  "V"
+ ],
+ [
+  "anwar2014",
+  "Anwar, Brown, Campbell and Browne (2014) — New J. Phys. 16, 063038 (2014), DOI 10.1088/1367-2630/16/6/063038",
+  "V"
+ ],
+ [
+  "campbell2012",
+  "Campbell, Anwar and Browne (2012) — Phys. Rev. X 2, 041021 (2012), arXiv:1205.3104",
+  "V"
+ ],
+ [
+  "campbell2014",
+  "Campbell (2014) — Phys. Rev. Lett. 113, 230501 (2014), DOI 10.1103/PhysRevLett.113.230501, arXiv:1406.3055",
+  "V"
+ ],
+ [
+  "keppens2025",
+  "Keppens, Eggerickx, Levajac, Simion and Sorée (2025) — Phys. Rev. A 112, 032435 (2025), DOI 10.1103/2w52-qd2j, arXiv:2502.05992",
+  "V"
+ ],
+ [
+  "godwood2026",
+  "Godwood, Kürkçüoğlu, Perdue, Maneyro and Roggero (2026) — Phys. Rev. A 114, 022427 (2026), DOI 10.1103/832q-bqlx, arXiv:2604.26792",
+  "V"
+ ],
+ [
+  "hrmo2023",
+  "Hrmo, Wilhelm, Gerster, van Mourik, Huber, Blatt, Schindler, Monz and Ringbauer (2023) — Nat. Commun. 14, 2242 (2023), DOI 10.1038/s41467-023-37375-2",
+  "V"
+ ],
+ [
+  "ringbauer2022",
+  "Ringbauer, Meth, Postler, Stricker, Blatt, Schindler and Monz (2022) — Nat. Phys. 18, 1053 (2022), DOI 10.1038/s41567-022-01658-0",
+  "V"
+ ],
+ [
+  "champion2025",
+  "Champion, Wang, Parker and Blok (2025) — Phys. Rev. X 15, 021096 (2025)",
+  "V"
+ ],
+ [
+  "goss2022",
+  "Goss, Morvan, Marinelli, Mitchell, Nguyen, Naik, Chen, Jünger, Kreikebaum, Santiago, Wallman and Siddiqi (2022) — Nat. Commun. 13, 7481 (2022), arXiv:2206.07216",
+  "V"
+ ],
+ [
+  "brock2025",
+  "Brock, Singh, Eickbusch, Sivak, Ding, Frunzio, Girvin and Devoret (2025) — Nature 641, 612 (2025), DOI 10.1038/s41586-025-08899-y, arXiv:2409.15065",
+  "V"
+ ],
+ [
+  "tirler2026",
+  "Tirler, Heinz, Gerster, John, Pareek, Gollerthan, Meth, Müller and Ringbauer (2026) — arXiv:2611.35242 (2026)",
+  "P"
+ ],
+ [
+  "debry2025",
+  "DeBry, Meister, Valdes Martinez, Bruzewicz, Shi, Reens, McConnell, Chuang and Chiaverini (2025) — arXiv:2503.13908 (2025)",
+  "P"
+ ],
+ [
+  "qudits2025",
+  "QUDITS project, Universität Innsbruck (ERC grant 101039522), periodic report (2025) — CORDIS, cordis.europa.eu/project/id/101039522/reporting",
+  "R"
+ ],
+ [
+  "wang2025",
+  "Wang, Parker, Champion and Blok (2025) — Phys. Rev. Applied 23, 034046 (2025), arXiv:2407.17407",
+  "V"
+ ],
+ [
+  "grunenfelder2023",
+  "Grünenfelder, Boaron, Resta, Perrenoud, Rusca, Barreiro et al., with Zbinden (2023) — Nat. Photon. 17, 422 (2023), DOI 10.1038/s41566-023-01168-2",
+  "V"
+ ],
+ [
+  "boaron2018",
+  "Boaron, Boso, Rusca, Vulliez, Autebert, Caloz et al., with Zbinden (2018) — Phys. Rev. Lett. 121, 190502 (2018), DOI 10.1103/PhysRevLett.121.190502",
+  "V"
+ ],
+ [
+  "chang2026",
+  "Chang et al. (2026) — Sci. Adv. 12, eaee1333 (2026), DOI 10.1126/sciadv.aee1333, arXiv:2603.18212",
+  "V"
+ ],
+ [
+  "prakash2025",
+  "Prakash and Saha (2025) — Quantum 9, 1768 (2025), DOI 10.22331/q-2025-06-12-1768, arXiv:2403.06228",
+  "V"
+ ],
+ [
+  "kabir2025",
+  "Kabir et al. (2025) — arXiv:2511.12777 (2025)",
+  "P"
+ ],
+ [
+  "rosenfeld2025",
+  "Rosenfeld, Gidney et al. (2025) — arXiv:2512.13908 (2025)",
+  "P"
+ ]
 ];
 const lab = {
   V: ["VERIFIED — primary source", "v"],
   T: ["VERIFIED — triangulated \u00d73", "v"],
   F: ["FLAGGED — check before submission", "fl"],
-  R: ["REPORTED — interested party, not independent", "rp"]
+  P: ["VERIFIED READING — preprint, not peer reviewed", "fl"],
+  R: ["REPORTED — funder report, not independent", "rp"]
 };
 document.getElementById('cites').innerHTML = cites.map((c, i) =>
   '<tr><td>' + (i+1) + '</td><td>' + c[1] + '</td>' +
@@ -605,10 +844,38 @@ function buildChecks(){
   const expSign = signpostReq ? forecasts.length : withSignpost;
   c.push(["Consistency: every FORECAST has a dated signpost", withSignpost, [expSign, expSign]]);
   c.push(["Consistency: all forecast probabilities lie in ["+pctMin+","+pctMax+"]", outOfRange, [0, 0]]);
+  // NUMERIC CLAIMS — declarative, single-sourced from avenues.json ("checks" -> "numeric").
+  // verification/verify_numbers.py evaluates the SAME {label, expr, lo, hi} entries with the
+  // SAME closed vocabulary, so this page and CI cannot disagree about a number.
+  (RULES.numeric || []).forEach(n => c.push([n.label, evalClaim(n.expr), [n.lo, n.hi]]));
   return c;
 }
+// Closed claim vocabulary (mirror of verify_numbers.py): numbers, + - * / **, parentheses,
+// and the names in CLAIM_FNS. Every token is checked before the expression is evaluated.
+const CLAIM_FNS = {
+  sqrt: Math.sqrt,
+  exp: Math.exp,
+  ln: Math.log,
+  pi: Math.PI,
+  sin_deg: d => Math.sin(d * Math.PI / 180),
+  asin_deg: x => Math.asin(x) * 180 / Math.PI
+};
+function evalClaim(expr){
+  const tok = /\s*(\d+\.?\d*(?:[eE][+-]?\d+)?|\*\*|[-+*/(),]|[a-z_]+)/y;
+  let pos = 0;
+  while(pos < expr.length){
+    if(expr.slice(pos).trim() === '') break;
+    tok.lastIndex = pos;
+    const m = tok.exec(expr);
+    if(!m) throw new Error('illegal token in claim expression: ' + expr);
+    if(/^[a-z_]/.test(m[1]) && !(m[1] in CLAIM_FNS)) throw new Error('name not in claim vocabulary: ' + m[1]);
+    pos = tok.lastIndex;
+  }
+  const names = Object.keys(CLAIM_FNS);
+  return Number(new Function(...names, '"use strict"; return (' + expr + ');')(...names.map(k => CLAIM_FNS[k])));
+}
 
-const fmt = v => v >= 1e4 ? v.toExponential(2) : (Number.isInteger(v) ? String(v) : v.toFixed(4));
+const fmt = v => v >= 1e4 ? v.toExponential(2) : (Number.isInteger(v) ? String(v) : Number(v.toPrecision(4)).toString());
 const runBtn = document.getElementById('run');
 const logEl  = document.getElementById('log');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -650,7 +917,7 @@ runBtn.addEventListener('click', () => {
       const t = document.createElement('div'); t.className = 'tally';
       t.textContent = 'TOTAL: ' + checks.length + ' checks · ' + pass + ' pass · ' +
         (checks.length - pass) + ' fail' +
-        (pass === checks.length ? ' — the survey is internally consistent.' : ' — fix the paper, not the tolerance.');
+        (pass === checks.length ? ' — the arithmetic is internally consistent (inputs and models are not checked).' : ' — fix the paper, not the tolerance.');
       const fin = () => { logEl.appendChild(t); runBtn.disabled = false; runBtn.textContent = 'Run again'; };
       reduced ? fin() : setTimeout(fin, 90 * i + 350);
     }
@@ -671,11 +938,11 @@ fetch('provenance.json').then(r=>r.json()).then(p=>{
     d.href='verify.html';
   } else if(isIndex){
     var cd=p.concept_doi||'';
-    if(!cd || cd.indexOf('TODO')===0){ v.textContent='DOI after first release'; d.href='https://github.com/YOURUSER/YOURREPO'; }
+    if(!cd || cd.indexOf('TODO')===0){ v.textContent='DOI after first release'; d.href='https://github.com/m4gr4th34/dossier-HD-001'; }
     else { d.href='https://doi.org/'+cd; v.textContent=cd+' \u2197'; }
   } else if(!p.version_doi || p.version_doi.indexOf('TODO')===0){
     v.textContent='DOI after first release';
-    d.href='https://github.com/YOURUSER/YOURREPO';
+    d.href='https://github.com/m4gr4th34/dossier-HD-001';
   } else {
     d.href='https://doi.org/'+p.version_doi; v.textContent=p.version_doi+' \u2197';
   }
@@ -750,7 +1017,7 @@ fetch('provenance.json').then(r=>r.json()).then(p=>{
   // drafts are never baked, so they still fall through to the generic fallback below.
   if(document.querySelector('#pv-doi[data-doi-baked]')) return;
   document.getElementById('pv-doi-v').textContent='see repository \u2197';
-  document.getElementById('pv-doi').href='https://github.com/YOURUSER/YOURREPO';});
+  document.getElementById('pv-doi').href='https://github.com/m4gr4th34/dossier-HD-001';});
 </script>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Figure, full size" aria-hidden="true">
   <img id="lbx-img" alt="">

@@ -1,19 +1,20 @@
-# open-dossier-template
+# Dossier HD-001 — Where Large Alphabets Pay: High-Dimensional Encodings for QKD and Fault-Tolerant Computing
 
-**The starting point for every Open Dossier publication.**
-Click "Use this template" to create your Dossier NNN in one step.
+**Author:** Irfan Ali-Khan · Independent Researcher · ORCID [0009-0008-9685-8197](https://orcid.org/0009-0008-9685-8197)
 
-### ▶ [See a living figure — fall from a planet to the galaxy, live](https://m4gr4th34.github.io/open-dossier-template/showcase.html)
+**The question:** a photon or an atom can carry log2 d bits if it is given d states instead of two. Where does that actually pay off once every cost is counted — modes, detectors, noise and analysers for quantum key distribution; error growth, thresholds and magic states for fault-tolerant computing? Chapter 1 puts the best published experiments on one axis, runs the equal-resource comparison no paper has published (a large alphabet against parallel qubits on the same modes and detectors), and sets qudit theory against how fast measured errors grow with d. Its thesis is a conjecture (ledger `T1`): **a large alphabet pays only where the scarce resource is not modes** — detections, pairs from an unclocked source, quiet time — and qudit computers pay only if per-operation error grows more slowly than about log2 d.
 
-<!-- AGENT: after the author's GitHub Pages site is live, replace this comment with a quick-links line placed HERE (immediately after the title/tagline, above the GETTING-STARTED line and the badge) so visitors can open the live result in one click. Use the author's real Pages URL:
-### ▶ [Read the living paper](https://USER.github.io/REPO/) · [Run the checks](https://USER.github.io/REPO/#verify) · [Audit trail](https://USER.github.io/REPO/dossier.html) · [Living figures showcase](https://USER.github.io/REPO/showcase.html)
-Rationale: lead with the live result for the skeptic, then GETTING-STARTED for the would-be author, then the explanatory sections. Do not leave these as live links until the Pages site actually resolves, or they 404. -->
+**How to read the labels.** Peer-reviewed results and arithmetic the page recomputes are ESTABLISHED. This dossier's own models (`M1`–`M5`, scripts in `expedition/scripts/`) and approximately matched comparisons are OPEN-CAVEATED. Preprints and the thesis are OPEN-UNVERIFIED. A funder report is REPORTED. Three forecasts (`F1`–`F3`) are proposed, awaiting the author's sign-off. 29 arithmetic claims are declared once in `avenues.json` and evaluated by both `verification/verify_numbers.py` and the page's console; they check the sums, not the inputs.
 
-<!-- DRAFT BANNER: present during pre-release. At first release, the "Spawning"/release ritual replaces this block with the standard live-document links (no "work in progress" caveat). See DEPLOY.md and the Rituals section. AGENT: replace YOURUSER/YOURREPO in these links with the real repo path during the spawn rename pass, so the author's draft preview works immediately. -->
+**Status: working draft, AI-produced, not yet author-reviewed.** Researched, drafted and checked by an AI system (Claude) on 15 December 2026. Sources were read by automated page readers; load-bearing numbers were re-read from primary sources in a second pass (3 corrections, 5 caveats applied). The audit trail publishes the hostile-referee review.
+
+### ▶ [Read the living paper](https://m4gr4th34.github.io/dossier-HD-001/) · [Run the checks](https://m4gr4th34.github.io/dossier-HD-001/#verify) · [Audit trail](https://m4gr4th34.github.io/dossier-HD-001/dossier.html)
+
+<!-- DRAFT BANNER: present during pre-release. At first release, the "Spawning"/release ritual replaces this block with the standard live-document links (no "work in progress" caveat). See DEPLOY.md and the Rituals section. AGENT: replace m4gr4th34/dossier-HD-001 in these links with the real repo path during the spawn rename pass, so the author's draft preview works immediately. -->
 ### 📖 Live preview (work in progress)
 > **This dossier is an active draft — not yet released.** Sections, claims, and checks may be incomplete. Shared early so the ideas can be read and discussed as they develop.
 
-▶ **[Read the self-explaining edition](https://YOURUSER.github.io/YOURREPO/)** · [Audit trail](https://YOURUSER.github.io/YOURREPO/dossier.html)
+▶ **[Read the self-explaining edition](https://m4gr4th34.github.io/dossier-HD-001/)** · [Audit trail](https://m4gr4th34.github.io/dossier-HD-001/dossier.html)
 
 ## How this works (the pre-release operating model)
 

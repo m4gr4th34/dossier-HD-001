@@ -1,0 +1,42 @@
+Hashing-bound (Z_d shift channel) and threshold ratio vs qubit:
+  d= 2 hashing=0.1100 ratio=1.00
+  d= 3 hashing=0.1595 ratio=1.45
+  d= 4 hashing=0.1893 ratio=1.72
+  d= 5 hashing=0.2099 ratio=1.91
+  d= 7 hashing=0.2372 ratio=2.16
+  d= 8 hashing=0.2470 ratio=2.25
+  d=16 hashing=0.2897 ratio=2.63
+
+Power-law fits: Hrmo two-qudit err ~ d^2.99;  Champion native gate err ~ d^1.32
+
+=== qubit physical error p2 = 0.001, qubit p_th = 1%, eps=1e-12/bit/round ===
+model      d=2         d=3         d=4         d=5         d=8         d=16       
+flat        1.00(D23)  0.43(D19)  0.27(D17)  0.24(D17)  0.14(D15)  0.11(D15)
+log         1.00(D23)  0.63(D23)  0.50(D23)  0.43(D23)  0.39(D25)  0.30(D25)
+linear      1.00(D23)  0.75(D25)  0.79(D29)  0.78(D31)  1.06(D41)  3.41(D85)
+hrmo_fit    1.00(D23)  1.46(D35)  3.75(D63) 44.20(D233)   fail       fail    
+champion    1.00(D23)  0.63(D23)  0.59(D25)  0.68(D29)  0.86(D37)  3.91(D91)
+(entries = physical units per logical bit, relative to qubits; <1 means qudit wins)
+
+=== qubit physical error p2 = 0.003, qubit p_th = 1%, eps=1e-12/bit/round ===
+model      d=2         d=3         d=4         d=5         d=8         d=16       
+flat        1.00(D43)  0.33(D31)  0.23(D29)  0.17(D27)  0.11(D25)  0.07(D23)
+log         1.00(D43)  0.69(D45)  0.60(D47)  0.56(D49)  0.51(D53)  0.50(D61)
+linear      1.00(D43)  1.11(D57)  1.60(D77)  2.57(D105) 94.76(D725)   fail    
+hrmo_fit    1.00(D43)  6.40(D137)   fail       fail       fail       fail    
+champion    1.00(D43)  0.75(D47)  0.94(D59)  1.38(D77) 12.09(D259)   fail    
+(entries = physical units per logical bit, relative to qubits; <1 means qudit wins)
+
+Break-even growth exponent beta (p(d)=p2*(d/2)^beta) where qudit ties qubit:
+  p2=0.001 d=3: qudit stops winning at beta~2.22
+  p2=0.001 d=4: qudit stops winning at beta~1.8900000000000001
+  p2=0.001 d=8: qudit stops winning at beta~1.3800000000000001
+  p2=0.003 d=3: qudit stops winning at beta~1.62
+  p2=0.003 d=4: qudit stops winning at beta~1.34
+  p2=0.003 d=8: qudit stops winning at beta~0.98
+
+SENSITIVITY: threshold ratio forced to 1 (no threshold gain with d), p2=1e-3
+  flat      d=3:0.53(D21)  d=4:0.42(D21)  d=8:0.28(D21)
+  log       d=3:0.87(D27)  d=4:0.91(D31)  d=8:1.06(D41)
+  linear    d=3:1.15(D31)  d=4:1.59(D41)  d=8:11.48(D135)
+  champion  d=3:1.00(D29)  d=4:1.16(D35)  d=8:6.43(D101)

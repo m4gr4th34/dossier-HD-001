@@ -1,15 +1,422 @@
 {
-  "avenues": [
-    {"name": "PLACEHOLDER avenue A", "thesis": "One-line thesis — what this avenue is and why it's in play.", "status": "ESTABLISHED",     "forecast": null, "signpost": null,   "cites": ["REF1", "REF2"]},
-    {"name": "PLACEHOLDER avenue B", "thesis": "One-line thesis for an avenue with a central open question.",   "status": "OPEN-UNVERIFIED", "forecast": null, "signpost": null,   "cites": ["REF3"]},
-    {"name": "PLACEHOLDER avenue C", "thesis": "One-line thesis for an avenue you're making a forward bet on.",  "status": "FORECAST",        "forecast": 35,   "signpost": "2030", "cites": ["REF4"]},
-    {"name": "PLACEHOLDER avenue D", "thesis": "One-line thesis sourced only to an interested party / roadmap.", "status": "REPORTED",        "forecast": null, "signpost": null,   "cites": ["REF5"]}
-  ],
-  "checks": {
-    "_comment": "Single source of truth for the consistency-check RULES. Both index.html's console and verification/verify_numbers.py read these, so a threshold can never drift between the page and the verifier. Change a rule HERE and both sides enforce it on next run. (The check LOGIC is still written in each language — see AUTHORING.md — but the rules it enforces live only here.)",
-    "min_avenues": 1,
-    "forecast_signpost_required": true,
-    "forecast_pct_min": 0,
-    "forecast_pct_max": 100
+ "avenues": [
+  {
+   "name": "A ceiling per mode, the same for every encoding",
+   "thesis": "A lossy fibre can carry at most minus log2 of one minus its transmission in secret bits per mode without a repeater: 0.152 at 10 dB. Peer-reviewed bound; values recomputed by the console.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "pirandola2017"
+   ]
+  },
+  {
+   "name": "Per mode, alphabets up to four letters cost nothing",
+   "thesis": "With one photon per letter and no errors, a d-letter alphabet carries log2 d / d bits per mode against a qubit's 0.5: 0.528 at d = 3, 0.5 at d = 4, 0.25 at d = 16. This dossier's derivation; arithmetic recomputed.",
+   "status": "OPEN-CAVEATED",
+   "forecast": null,
+   "signpost": null,
+   "cites": []
+  },
+  {
+   "name": "Noise tolerance grows with diminishing returns",
+   "thesis": "The tolerable error rate rises from 11.00% for qubits to 18.93% at d = 4 and 28.97% at d = 16 in the two-basis protocol, and cannot exceed 50%. In one free-space test errors also doubled from two to four letters.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "sheridan2010",
+    "sit2017"
+   ]
+  },
+  {
+   "name": "Detectors that count faster",
+   "thesis": "A four-letter time-bin link set the rate record in 2017 (26.2 Mb/s at 4 dB). In 2023 polarisation qubits with eight-pixel key-basis detectors reached 115.8 Mb/s, 4.4 times as much.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "islam2017",
+    "li2023"
+   ]
+  },
+  {
+   "name": "Measured per mode, the best four-letter link trails qubits about three-fold",
+   "thesis": "Four letters across four deployed cores: 1.55 × 10⁻³ secret bits per mode at 10 dB. Polarisation qubits at 9.5 dB: 4.44 × 10⁻³ per mode. Losses, clocks (1,250-fold) and detector budgets differ.",
+   "status": "OPEN-CAVEATED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "dossantos2026",
+    "li2023"
+   ]
+  },
+  {
+   "name": "Model: on equal modes and detectors, four letters win slightly",
+   "thesis": "This dossier's model: four time-bin letters make 1.13–1.16 times the key of time-bin qubits on equal modes; sixteen letters 0.60–0.63 times. A four-core alphabet beats two dual-polarisation qubit links on the same four detectors by 1.13–1.16 times, more with dead time. No experiment has run this test.",
+   "status": "OPEN-CAVEATED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "zahidy2024",
+    "dalio2021"
+   ]
+  },
+  {
+   "name": "Continuous-wave energy-time key: many bits per pair",
+   "thesis": "Measured: 6.9 secret bits per detected pair and 2.7 Mb/s over 20 km with 1,024-slot frames, secure against collective Gaussian attacks. Consistent with the dossier's reading that unclocked pairs, not modes, are scarce there.",
+   "status": "OPEN-CAVEATED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "zhong2015"
+   ]
+  },
+  {
+   "name": "Noise robustness: dimension helps; how much is slot width is open",
+   "thesis": "High-dimensional entanglement was certified through up to 93% noise at 80 time-energy letters; in orbital angular momentum, tolerated noise rose from 24% to 72% between two and seven letters, with no time slots involved. How much of the time-bin gain comes from narrower slots is untested.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "ecker2019"
+   ]
+  },
+  {
+   "name": "Theory: qudit thresholds and magic states improve with d",
+   "thesis": "Simulated surface-code thresholds rise from 8.4% for qubits toward 18–30% at large d, and a five-level magic-state protocol tolerates 36.3% input noise, under models with perfect checks and error per qudit held fixed.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "anwar2014",
+    "campbell2012"
+   ]
+  },
+  {
+   "name": "Measured errors grow with the number of levels",
+   "thesis": "Two-qudit gate fidelity in trapped ions: 99.6%, 98.7%, 97.0%, 93.7% for d = 2 to 5. Transmon qudit Cliffords: 0.985 at d = 3, 0.57 at d = 8; relaxation time falls from 64 to 13 µs up the ladder.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "hrmo2023",
+    "ringbauer2022",
+    "champion2025",
+    "wang2025"
+   ]
+  },
+  {
+   "name": "GKP qudits: break-even gain flat in d, lifetime falls",
+   "thesis": "Qubit, qutrit and ququart GKP codes each beat break-even by about 1.8 times, but protected lifetimes fell from 1,537 to 886 to 620 µs.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "brock2025"
+   ]
+  },
+  {
+   "name": "A logical qutrit, fault-tolerantly encoded",
+   "thesis": "A preprint reports 81 logical qutrit operations at 99.23% average fidelity and a fault-tolerant magic state at 96%. Not yet peer reviewed; no break-even comparison shown.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "tirler2026"
+   ]
+  },
+  {
+   "name": "Model: break-even error growth of about two to nine times",
+   "thesis": "In this dossier's toy model, qudits stop saving devices once error per operation grows, relative to qubits, by more than about 1.5–3.3 times (no threshold gain) or 2.4–8.7 times (thresholds rising as the theoretical bound) across d = 3 to 16. Measured two-ion gate errors exceed every line.",
+   "status": "OPEN-CAVEATED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "hrmo2023",
+    "champion2025"
+   ]
+  },
+  {
+   "name": "Thesis: alphabets are free per mode up to four letters, and pay beyond only where modes are not scarce",
+   "thesis": "This dossier's conjecture, including that qudits pay only if per-operation error grows more slowly than the break-even rate. Untested as stated; a first draft stated it differently and was corrected after review.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "alikhan2007",
+    "zhong2015",
+    "hrmo2023"
+   ]
+  },
+  {
+   "name": "F1 (proposed) — a large-alphabet link overtakes the qubit records per mode",
+   "thesis": "By 2028-12-31, a peer-reviewed prepare-and-measure link with four or more letters and a composable finite-key proof beats Li 2023 or Grünenfelder 2023 in key per second per spatial mode and wavelength channel, within 1 dB of loss. Drafted by AI; not yet adopted by the author.",
+   "status": "FORECAST",
+   "forecast": 15,
+   "signpost": "2028-12-31",
+   "cites": [
+    "li2023",
+    "islam2017"
+   ]
+  },
+  {
+   "name": "F2 (proposed) — a four-level two-qudit gate at 99.5%",
+   "thesis": "By 2028-12-31, a peer-reviewed entangling gate between two qudits with d ≥ 4, acting on all d levels, at average gate fidelity ≥ 99.5% by randomised benchmarking. Drafted by AI; not yet adopted by the author.",
+   "status": "FORECAST",
+   "forecast": 20,
+   "signpost": "2028-12-31",
+   "cites": [
+    "hrmo2023"
+   ]
+  },
+  {
+   "name": "F3 (proposed) — a logical qudit suppresses errors with code size",
+   "thesis": "By 2029-12-31, a peer-reviewed logical qudit (d ≥ 3) in a stabiliser code family at two or more distances, with lower logical error per round at the larger distance beyond its stated uncertainty. Drafted by AI; not yet adopted by the author.",
+   "status": "FORECAST",
+   "forecast": 20,
+   "signpost": "2029-12-31",
+   "cites": [
+    "tirler2026",
+    "brock2025"
+   ]
   }
+ ],
+ "checks": {
+  "_comment": "Single source of truth for the consistency-check RULES. Both index.html's console and verification/verify_numbers.py read these, so a threshold can never drift between the page and the verifier. Change a rule HERE and both sides enforce it on next run. (The check LOGIC is still written in each language — see AUTHORING.md — but the rules it enforces live only here.)",
+  "min_avenues": 1,
+  "forecast_signpost_required": true,
+  "forecast_pct_min": 0,
+  "forecast_pct_max": 100,
+  "numeric": [
+   {
+    "label": "Ceiling: at 10 dB a fibre carries at most 0.152 secret bits per mode",
+    "expr": "-ln(1-0.1)/ln(2)",
+    "lo": 0.151,
+    "hi": 0.153
+   },
+   {
+    "label": "Ceiling: at 20 dB, 0.0145 secret bits per mode",
+    "expr": "-ln(1-0.01)/ln(2)",
+    "lo": 0.0144,
+    "hi": 0.0146
+   },
+   {
+    "label": "Ceiling: about 1.44 times the transmission at high loss",
+    "expr": "1/ln(2)",
+    "lo": 1.44,
+    "hi": 1.45
+   },
+   {
+    "label": "Per mode: three letters carry 0.528 bits, slightly more than a qubit's 0.5",
+    "expr": "(ln(3)/ln(2))/3",
+    "lo": 0.528,
+    "hi": 0.529
+   },
+   {
+    "label": "Per mode: four letters carry exactly a qubit's 0.5 bits",
+    "expr": "(ln(4)/ln(2))/4",
+    "lo": 0.4999,
+    "hi": 0.5001
+   },
+   {
+    "label": "Per mode: sixteen letters carry 0.25 bits, half as much as a qubit",
+    "expr": "(ln(16)/ln(2))/16",
+    "lo": 0.2499,
+    "hi": 0.2501
+   },
+   {
+    "label": "Per mode: 1,024 letters carry about a fiftieth of a qubit's share",
+    "expr": "(2*ln(1024)/ln(2))/1024",
+    "lo": 0.0195,
+    "hi": 0.0196
+   },
+   {
+    "label": "Per detection: four letters carry two bits",
+    "expr": "ln(4)/ln(2)",
+    "lo": 1.9999,
+    "hi": 2.0001
+   },
+   {
+    "label": "Thresholds: qubit key fraction reaches zero at 11.00% error",
+    "expr": "1-2*(-0.11*ln(0.11)-(1-0.11)*ln(1-0.11))/ln(2)",
+    "lo": -0.001,
+    "hi": 0.001
+   },
+   {
+    "label": "Thresholds: four-letter key fraction reaches zero at 18.93% error",
+    "expr": "2-2*((-0.1893*ln(0.1893)-(1-0.1893)*ln(1-0.1893))/ln(2)+0.1893*ln(3)/ln(2))",
+    "lo": -0.001,
+    "hi": 0.001
+   },
+   {
+    "label": "Thresholds: sixteen-letter key fraction reaches zero at 28.97% error",
+    "expr": "4-2*((-0.2897*ln(0.2897)-(1-0.2897)*ln(1-0.2897))/ln(2)+0.2897*ln(15)/ln(2))",
+    "lo": -0.001,
+    "hi": 0.001
+   },
+   {
+    "label": "Key fraction at 5% error: 0.427 bits for a qubit",
+    "expr": "1-2*(-0.05*ln(0.05)-(1-0.05)*ln(1-0.05))/ln(2)",
+    "lo": 0.426,
+    "hi": 0.428
+   },
+   {
+    "label": "Key fraction at 5% error: 1.269 bits for four letters",
+    "expr": "2-2*((-0.05*ln(0.05)-(1-0.05)*ln(1-0.05))/ln(2)+0.05*ln(3)/ln(2))",
+    "lo": 1.268,
+    "hi": 1.27
+   },
+   {
+    "label": "Thresholds: four letters tolerate 1.72 times the qubit error rate",
+    "expr": "0.1893/0.1100",
+    "lo": 1.71,
+    "hi": 1.73
+   },
+   {
+    "label": "Scarcity: the 2023 qubit link ran at about 1.7% of the per-mode ceiling at 2.2 dB",
+    "expr": "(115.8e6/2.5e9/2)/(-ln(1-10**(-0.22))/ln(2))",
+    "lo": 0.017,
+    "hi": 0.018
+   },
+   {
+    "label": "Record: 115.8 Mb/s is 4.4 times the 2017 four-letter record of 26.2 Mb/s",
+    "expr": "115.8/26.2",
+    "lo": 4.4,
+    "hi": 4.45
+   },
+   {
+    "label": "Per mode: the four-core alphabet made 1.55e-3 secret bits per core per symbol",
+    "expr": "6.19e-3/4",
+    "lo": 0.00154,
+    "hi": 0.00156
+   },
+   {
+    "label": "Per slot: the qubit link made 8.88e-3 bits at 50 km (22.2 Mb/s at 2.5 GHz)",
+    "expr": "22.2e6/2.5e9",
+    "lo": 0.00887,
+    "hi": 0.00889
+   },
+   {
+    "label": "Per mode: the qubit link made 4.44e-3 bits with both polarisations counted",
+    "expr": "22.2e6/2.5e9/2",
+    "lo": 0.00443,
+    "hi": 0.00445
+   },
+   {
+    "label": "Per mode: the qubit link made about 2.9 times the key of the four-core alphabet",
+    "expr": "(22.2e6/2.5e9/2)/(6.19e-3/4)",
+    "lo": 2.85,
+    "hi": 2.95
+   },
+   {
+    "label": "Per mode: scaled from 9.5 to 10 dB, the ratio is about 2.6",
+    "expr": "(22.2e6/2.5e9/2)*10**(-0.05)/(6.19e-3/4)",
+    "lo": 2.55,
+    "hi": 2.65
+   },
+   {
+    "label": "Clock: 2.5 GHz is 1,250 times the 2 MHz multicore symbol clock",
+    "expr": "2.5e9/2e6",
+    "lo": 1249,
+    "hi": 1251
+   },
+   {
+    "label": "Model: equal modes, four letters make 1.13 times the key of time-bin qubits at 2 dB",
+    "expr": "2.459e8/2.173e8",
+    "lo": 1.13,
+    "hi": 1.14
+   },
+   {
+    "label": "Model: equal modes, four letters make 1.16 times at 40 dB",
+    "expr": "3.737e4/3.231e4",
+    "lo": 1.15,
+    "hi": 1.16
+   },
+   {
+    "label": "Model: equal modes, sixteen letters make 0.60 times at 2 dB",
+    "expr": "1.313e8/2.173e8",
+    "lo": 0.6,
+    "hi": 0.61
+   },
+   {
+    "label": "Model: equal modes, sixteen letters make 0.63 times at 20 dB",
+    "expr": "2.034e6/3.245e6",
+    "lo": 0.62,
+    "hi": 0.63
+   },
+   {
+    "label": "Model: equal modes, sixty-four letters make about a quarter",
+    "expr": "7.862e6/3.276e7",
+    "lo": 0.23,
+    "hi": 0.25
+   },
+   {
+    "label": "Model: four cores, same four detectors, ideal detectors: alphabet 1.13 times two qubit links at 2 dB",
+    "expr": "9.837e8/8.693e8",
+    "lo": 1.13,
+    "hi": 1.14
+   },
+   {
+    "label": "Model: same comparison, 1.16 times at 20 dB",
+    "expr": "1.504e7/1.298e7",
+    "lo": 1.15,
+    "hi": 1.16
+   },
+   {
+    "label": "Model: 20 ns dead time, alphabet 1.84 times at 2 dB",
+    "expr": "1.978e8/1.075e8",
+    "lo": 1.83,
+    "hi": 1.85
+   },
+   {
+    "label": "Model: 20 ns dead time, 1.24 times at 20 dB",
+    "expr": "1.363e7/1.097e7",
+    "lo": 1.24,
+    "hi": 1.25
+   },
+   {
+    "label": "Hardware: two-qudit gate error rises almost sixteen-fold from d = 2 to d = 5",
+    "expr": "(1-0.937)/(1-0.996)",
+    "lo": 15.7,
+    "hi": 15.8
+   },
+   {
+    "label": "Hardware: two-qudit gate error at d = 3 is 3.3 times the qubit case",
+    "expr": "(1-0.987)/(1-0.996)",
+    "lo": 3.2,
+    "hi": 3.3
+   },
+   {
+    "label": "Hardware: two-qudit gate error at d = 4 is 7.5 times the qubit case",
+    "expr": "(1-0.970)/(1-0.996)",
+    "lo": 7.49,
+    "hi": 7.51
+   },
+   {
+    "label": "Hardware: transmon relaxation time falls almost five-fold from the lowest to the ninth transition",
+    "expr": "64/13",
+    "lo": 4.9,
+    "hi": 4.93
+   },
+   {
+    "label": "GKP: qutrit protected lifetime per bit is 1,404 bit-µs",
+    "expr": "886*ln(3)/ln(2)",
+    "lo": 1404,
+    "hi": 1405
+   },
+   {
+    "label": "GKP: ququart protected lifetime per bit is 1,240 bit-µs",
+    "expr": "620*2",
+    "lo": 1240,
+    "hi": 1240
+   },
+   {
+    "label": "GKP: protected lifetime falls 2.5-fold from qubit to ququart",
+    "expr": "1537/620",
+    "lo": 2.47,
+    "hi": 2.49
+   }
+  ]
+ }
 }

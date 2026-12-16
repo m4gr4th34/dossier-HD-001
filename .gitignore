@@ -7,3 +7,4 @@ verification/figure_style_demo.png
 
 # macOS Finder artifact
 .DS_Store
+__pycache__/
