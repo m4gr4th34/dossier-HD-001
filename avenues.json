@@ -151,7 +151,7 @@
   },
   {
    "name": "Simulation: five-level codes tolerate about 30% more circuit noise",
-   "thesis": "This dossier's circuit-level simulation, distances 3 to 9: the distance-9 code stops beating distance 3 at 0.74% for qubits, 0.85% for qutrits and 0.97% for five-level qudits. At 0.8% error, five-level failure falls from 3.96% to 2.17% as the code grows while qubit failure rises.",
+   "thesis": "This dossier's circuit-level simulation, distances 3 to 9: the distance-9 code stops beating distance 3 at 0.74% for qubits, 0.85% for qutrits and 0.97% for five-level qudits. At 0.8% error, five-level failure falls from 3.96% to 2.17% as the code grows while qubit failure rises. Distance 11 confirms the five-level codes keep improving with size up to at least 0.9 to 1.0% error, where qubit codes stop near 0.76%.",
    "status": "OPEN-CAVEATED",
    "forecast": null,
    "signpost": null,
@@ -531,6 +531,36 @@
     "expr": "(((1-0.937)*26/25)/((1-0.996)*5/4))/1.46",
     "lo": 8.9,
     "hi": 9.1
+   },
+   {
+    "label": "Sim: five-level distance 11 at 0.8%: 13 of 1,000 runs = 1.30%",
+    "expr": "13/1000*100",
+    "lo": 1.29,
+    "hi": 1.31
+   },
+   {
+    "label": "Sim: five-level distance 9 at 0.9%: 73 of 2,000 = 3.65%; distance 11: 64 of 2,000 = 3.20%",
+    "expr": "64/2000*100",
+    "lo": 3.19,
+    "hi": 3.21
+   },
+   {
+    "label": "Sim: five-level distance 9 at 1.0%: 67 of 1,000 = 6.70%; distance 11: 59 of 1,000 = 5.90%",
+    "expr": "59/1000*100",
+    "lo": 5.89,
+    "hi": 5.91
+   },
+   {
+    "label": "Sim: a five-level crossing at 1.0% would be about 30% above the qubit's 0.76%",
+    "expr": "0.010/0.0076",
+    "lo": 1.31,
+    "hi": 1.32
+   },
+   {
+    "label": "Sim: at 0.85% it would be about 12% above",
+    "expr": "0.0085/0.0076",
+    "lo": 1.11,
+    "hi": 1.12
    }
   ]
  }

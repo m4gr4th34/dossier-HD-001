@@ -1,7 +1,7 @@
 import json, math, collections, numpy as np
 rng=np.random.default_rng(0)
 A=collections.defaultdict(lambda:[0,0])
-for f,qs_ in [('results2.jsonl',(2,3)),('results3.jsonl',(5,)),('results5.jsonl',(2,5))]:
+for f,qs_ in [('results2.jsonl',(2,3)),('results3.jsonl',(5,)),('results5.jsonl',(2,5)),('results6.jsonl',(2,5))]:
     seen=set()
     for r in map(json.loads,open(f)):
         k=(r['q'],r['L'],r['p'],r['chunk'])
@@ -16,7 +16,7 @@ def cross(P,q,La,Lb):
 P0={k:v[0]/v[1] for k,v in A.items()}
 res={}
 for q in (2,3,5):
-    for La,Lb in [(3,5),(5,7),(7,9),(3,9)]:
+    for La,Lb in [(3,5),(5,7),(7,9),(3,9),(9,11),(3,11)]:
         bs=[]
         for _ in range(2000):
             P={k:rng.binomial(v[1],P0[k])/v[1] for k,v in A.items() if k[0]==q}

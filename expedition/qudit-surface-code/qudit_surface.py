@@ -712,6 +712,22 @@ class SteinerDecoder:
         return int(sum(cand_log[c] for c in sel) % q)
 
 
+_CHUNK = 4096
+
+
+def _junction_min(groups, dist, N, extra=None):
+    """For each row r: min over junction w < N of sum_g dist[groups[g][r], w] (+ extra[w]).
+    Computed in row chunks so memory stays bounded; results identical to the dense form."""
+    m = len(groups[0]); w = np.empty(m, dtype=np.int64); c = np.empty(m)
+    for i0 in range(0, m, _CHUNK):
+        sl = slice(i0, i0 + _CHUNK)
+        tot = dist[groups[0][sl], :N].copy()
+        for g in groups[1:]: tot += dist[g[sl], :N]
+        if extra is not None: tot += extra[None, :]
+        a = tot.argmin(1); w[sl] = a; c[sl] = tot[np.arange(len(a)), a]
+    return w, c
+
+
 class FastSteinerDecoder(SteinerDecoder):
     """Vectorised SteinerDecoder with pruning:
        pairs/triples only if every pairwise distance <= local_cap (default 4 x the largest
@@ -764,8 +780,7 @@ class FastSteinerDecoder(SteinerDecoder):
                 for c in cs: tri.append((a, b, c))
         if tri:
             T = np.array(tri)
-            tot = dist[nz[T[:, 0]], :B + 1] + dist[nz[T[:, 1]], :B + 1] + dist[nz[T[:, 2]], :B + 1]
-            w = np.argmin(tot, axis=1); tc = tot[np.arange(len(T)), w]
+            w, tc = _junction_min([nz[T[:, 0]], nz[T[:, 1]], nz[T[:, 2]]], dist, B + 1)
             g = tc < dB[T[:, 0]] + dB[T[:, 1]] + dB[T[:, 2]]
             T, w, tc = T[g], w[g], tc[g]
             L = (-ch[T[:, 0]] * lp[nz[T[:, 0]], w] - ch[T[:, 1]] * lp[nz[T[:, 1]], w] - ch[T[:, 2]] * lp[nz[T[:, 2]], w]) % q
@@ -893,8 +908,7 @@ class Fast4VDecoder(FastSteinerDecoder):
             T = np.array(tri); s = ch[T].sum(1)
             T = T[s % q != 0]; s = s[s % q != 0]
             if len(T):
-                tot = dN[T[:, 0]] + dN[T[:, 1]] + dN[T[:, 2]] + dist[:N, B][None, :]
-                w = tot.argmin(1); tc = tot[np.arange(len(T)), w]
+                w, tc = _junction_min([nz[T[:, 0]], nz[T[:, 1]], nz[T[:, 2]]], dist, N, extra=dist[:N, B])
                 g = tc < dB[T].sum(1)
                 for (a, b, c), ww, cc, ss in zip(T[g], w[g], tc[g], s[g]):
                     L = (-ch[a] * lp[nz[a], ww] - ch[b] * lp[nz[b], ww] - ch[c] * lp[nz[c], ww] - ss * lp[ww, B]) % q
@@ -915,8 +929,8 @@ class Fast4VDecoder(FastSteinerDecoder):
                     for d in ds[ok]: quad.append((a, b, c, d))
         if quad:
             Q = np.array(quad); m = len(Q)
-            star = dN[Q[:, 0]] + dN[Q[:, 1]] + dN[Q[:, 2]] + dN[Q[:, 3]]
-            ws = star.argmin(1); best = star[np.arange(m), ws]
+            nQ = nz[Q]
+            ws, best = _junction_min([nQ[:, 0], nQ[:, 1], nQ[:, 2], nQ[:, 3]], dist, N)
             bw1 = ws.copy(); bw2 = ws.copy(); bsp = np.zeros(m, dtype=np.int64)
             splits = [((0, 1), (2, 3)), ((0, 2), (1, 3)), ((0, 3), (1, 2))]
             dk4 = dist[np.ix_(nz, nz)]
@@ -928,13 +942,16 @@ class Fast4VDecoder(FastSteinerDecoder):
                     oo = (ch[Q[:, o1]] + ch[Q[:, o2]]) % q == 0
                     alt = np.where(nn, np.minimum(alt, pc + dB[Q[:, o1]] + dB[Q[:, o2]]), alt)
                     alt = np.where(nn & oo, np.minimum(alt, pc + dk4[Q[:, o1], Q[:, o2]]), alt)
-            self._alt = alt
             for si, ((x, y), (u, v)) in enumerate(splits):
-                f1 = dN[Q[:, x]] + dN[Q[:, y]]; f2 = dN[Q[:, u]] + dN[Q[:, v]]
-                c, w1, w2 = self._two_junction(f1, f2, dist[:N, :N])
-                better = c < best
-                best = np.where(better, c, best); bw1 = np.where(better, w1, bw1)
-                bw2 = np.where(better, w2, bw2); bsp = np.where(better, si, bsp)
+                for i0 in range(0, m, _CHUNK):
+                    sl = slice(i0, i0 + _CHUNK)
+                    f1 = dist[nQ[sl, x], :N] + dist[nQ[sl, y], :N]; f2 = dist[nQ[sl, u], :N] + dist[nQ[sl, v], :N]
+                    self._alt = alt[sl]
+                    c, w1, w2 = self._two_junction(f1, f2, dist[:N, :N])
+                    better = c < best[sl]
+                    best[sl] = np.where(better, c, best[sl]); bw1[sl] = np.where(better, w1, bw1[sl])
+                    bw2[sl] = np.where(better, w2, bw2[sl]); bsp[sl] = np.where(better, si, bsp[sl])
+            self._alt = None
             g = best < alt - 1e-9     # alt == sum of boundary costs for irreducible groups
             for qi in np.nonzero(g)[0]:
                 (x, y), (u, v) = splits[bsp[qi]]

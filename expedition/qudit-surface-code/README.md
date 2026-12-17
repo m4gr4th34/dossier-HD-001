@@ -49,3 +49,14 @@ Second revision (16 Dec, evening):
 - tol.py -> tolerance.json: power-law fit of five-level distance-9 failure (p = 0.005-0.009) against
   the qubit's per-bit failure at p = 0.005; tolerance 1.46 (95% 1.39-1.52, parametric bootstrap).
 - t23.py / t24.py: diagnosis of decoder disagreements (cost per connected piece of the exact correction).
+
+Distance 11 (17 Dec):
+- qudit_surface.py: group scoring (_junction_min, quadruple splits) computed in row chunks of 4,096 so
+  memory stays bounded; results identical to the previous version run for run (FastSteiner q=2,3;
+  Fast4V q=5 at distances 7 and 9; Fast4G q=3).
+- sweep6.py -> results6.jsonl: qubit distance 11 at p = 0.006-0.008 (6,000 runs each); five-level
+  distance 11 at 0.008 (1,000), 0.009 (2,000), 0.010 (1,000) and distance 9 at 0.009 (+1,000) and
+  0.010 (+400), with Fast4VDecoder(local_edges=3): identical decisions to local_edges=4 on 240
+  distance-9 runs; groups selected by the default decoder spanned at most 3 steps.
+- agg4.py adds distance 9/11 and 3/11 crossings. Qubit 9/11: 0.76% (95% 0.64-0.80). Five-level:
+  distance 11 below distance 9 at 0.8, 0.9 and 1.0%; crossing near or above 1.0%.
