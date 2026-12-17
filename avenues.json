@@ -151,7 +151,7 @@
   },
   {
    "name": "Simulation: five-level codes tolerate about 30% more circuit noise",
-   "thesis": "This dossier's circuit-level simulation, distances 3 to 9: the distance-9 code stops beating distance 3 at 0.74% for qubits, 0.85% for qutrits and 0.97% for five-level qudits. At 0.8% error, five-level failure falls from 3.96% to 1.50% as the code grows while qubit failure rises.",
+   "thesis": "This dossier's circuit-level simulation, distances 3 to 9: the distance-9 code stops beating distance 3 at 0.74% for qubits, 0.85% for qutrits and 0.97% for five-level qudits. At 0.8% error, five-level failure falls from 3.96% to 2.17% as the code grows while qubit failure rises.",
    "status": "OPEN-CAVEATED",
    "forecast": null,
    "signpost": null,
@@ -171,8 +171,8 @@
    ]
   },
   {
-   "name": "Suggested target: five-level gates within about 1.4 times the qubit's error",
-   "thesis": "At distance 9, five-level operations 1.4 times as error-prone as qubit operations gave lower failure per stored bit in the simulation, but the run counts leave this unresolved. The best measured five-level two-qudit gate is about 13 times the qubit's error in the simulation's terms.",
+   "name": "Target: five-level gates within about 1.46 times the qubit's error",
+   "thesis": "At distance 9, five-level codes store bits more reliably than qubit codes if their operations are at most 1.46 times as error-prone (95% range 1.39 to 1.52), from 6,000 extra five-level and 60,000 extra qubit runs. The best measured five-level two-qudit gate is about 13 times the qubit's error in the simulation's terms.",
    "status": "OPEN-CAVEATED",
    "forecast": null,
    "signpost": null,
@@ -407,30 +407,6 @@
     "hi": 1.25
    },
    {
-    "label": "Hardware: two-qudit gate error rises almost sixteen-fold from d = 2 to d = 5",
-    "expr": "(1-0.937)/(1-0.996)",
-    "lo": 15.7,
-    "hi": 15.8
-   },
-   {
-    "label": "Hardware: two-qudit gate error at d = 3 is 3.3 times the qubit case",
-    "expr": "(1-0.987)/(1-0.996)",
-    "lo": 3.2,
-    "hi": 3.3
-   },
-   {
-    "label": "Hardware: two-qudit gate error at d = 4 is 7.5 times the qubit case",
-    "expr": "(1-0.970)/(1-0.996)",
-    "lo": 7.49,
-    "hi": 7.51
-   },
-   {
-    "label": "Hardware: transmon relaxation time falls almost five-fold from the lowest to the ninth transition",
-    "expr": "64/13",
-    "lo": 4.9,
-    "hi": 4.93
-   },
-   {
     "label": "GKP: qutrit protected lifetime per bit is 1,404 bit-µs",
     "expr": "886*ln(3)/ln(2)",
     "lo": 1404,
@@ -455,10 +431,10 @@
     "hi": 3.97
    },
    {
-    "label": "Sim: five-level failure at 0.8%, distance 9: 15 of 1,000 runs = 1.50%",
-    "expr": "15/1000*100",
-    "lo": 1.49,
-    "hi": 1.51
+    "label": "Sim: five-level failure at 0.8%, distance 9: 65 of 3,000 runs = 2.17%",
+    "expr": "65/3000*100",
+    "lo": 2.16,
+    "hi": 2.17
    },
    {
     "label": "Sim: qubit failure at 0.8% rises from 3.69% (738/20,000) at distance 3",
@@ -473,10 +449,10 @@
     "hi": 4.88
    },
    {
-    "label": "Sim: qubit distance 9 at 0.5%: 8 of 1,500 runs = 0.53%",
-    "expr": "8/1500*100",
-    "lo": 0.53,
-    "hi": 0.54
+    "label": "Sim: qubit distance 9 at 0.5%: 172 of 31,500 runs = 0.55%",
+    "expr": "172/31500*100",
+    "lo": 0.54,
+    "hi": 0.55
    },
    {
     "label": "Sim: qutrit distance 9 at 0.5%: 3 of 1,500 runs = 0.20%",
@@ -497,6 +473,12 @@
     "hi": 1.16
    },
    {
+    "label": "Sim: qutrit decoder fails about 5% more than exact at distance 7 (93 vs 88)",
+    "expr": "93/88",
+    "lo": 1.05,
+    "hi": 1.06
+   },
+   {
     "label": "Bits: a qutrit stores 1.58 bits",
     "expr": "ln(3)/ln(2)",
     "lo": 1.58,
@@ -509,16 +491,22 @@
     "hi": 2.33
    },
    {
-    "label": "Target: five-level at 0.7%, distance 9: 10 of 1,000 runs = 1.00%, 0.43% per stored bit",
-    "expr": "(10/1000*100)/(ln(5)/ln(2))",
-    "lo": 0.43,
-    "hi": 0.44
+    "label": "Target: five-level at 0.7%, distance 9: 26 of 3,000 runs = 0.87% per run",
+    "expr": "26/3000*100",
+    "lo": 0.86,
+    "hi": 0.87
    },
    {
-    "label": "Target: 0.7% is 1.4 times 0.5%",
-    "expr": "0.007/0.005",
-    "lo": 1.39,
-    "hi": 1.41
+    "label": "Target: that is 0.37% per stored bit",
+    "expr": "(26/3000*100)/(ln(5)/ln(2))",
+    "lo": 0.37,
+    "hi": 0.38
+   },
+   {
+    "label": "Target: equal per-bit failure would predict about 38 five-level failures",
+    "expr": "3000*(172/31500)*ln(5)/ln(2)",
+    "lo": 38.0,
+    "hi": 38.1
    },
    {
     "label": "Target: qutrit at 0.6%, distance 9: 1.13% per run is 0.71% per bit",
@@ -539,10 +527,10 @@
     "hi": 13.2
    },
    {
-    "label": "Hardware: about ten times beyond the 1.4x tolerance",
-    "expr": "(((1-0.937)*26/25)/((1-0.996)*5/4))/1.4",
-    "lo": 9.3,
-    "hi": 9.4
+    "label": "Hardware: about nine times beyond the 1.46x tolerance",
+    "expr": "(((1-0.937)*26/25)/((1-0.996)*5/4))/1.46",
+    "lo": 8.9,
+    "hi": 9.1
    }
   ]
  }

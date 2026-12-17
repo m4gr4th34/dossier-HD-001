@@ -407,17 +407,17 @@
 </header>
 <div class="wrap">
   <div class="statusbar">
-  <span class="chip"><span class="dot g"></span>78 ledger rows VERIFIED</span>
+  <span class="chip"><span class="dot g"></span>76 ledger rows VERIFIED</span>
   <span class="chip"><span class="dot o"></span>11 OPEN-CAVEATED</span>
   <span class="chip"><span class="dot o"></span>14 OPEN-UNVERIFIED</span>
   <span class="chip"><span class="dot c"></span>1 REPORTED</span>
-  <span class="chip"><span class="dot v"></span>30 findings resolved · 6 open</span>
+  <span class="chip"><span class="dot v"></span>31 findings resolved · 6 open</span>
 </div>
 
 <section>
   <div class="kicker teal">WHAT "VERIFIED" MEANS HERE</div>
   <h2>How far to trust this draft</h2>
-  <p class="lede">Every source marked verified below was fetched by an automated reader, once or twice, and the claim was compared with what the page said. No person opened any source. Load-bearing numbers were re-read in a second pass (23 items: 3 corrected, 5 caveats) and, after the hostile review, in a third pass (17 items: 6 corrected). Preprints are marked as such: their reading is checked, but they are not peer reviewed. The page's console recomputes 54 arithmetic claims from declared inputs; it does not check the inputs or the models. Ledger: 104 rows in claim_ledger.csv.</p>
+  <p class="lede">Every source marked verified below was fetched by an automated reader, once or twice, and the claim was compared with what the page said. No person opened any source. Load-bearing numbers were re-read in a second pass (23 items: 3 corrected, 5 caveats) and, after the hostile review, in a third pass (17 items: 6 corrected). Preprints are marked as such: their reading is checked, but they are not peer reviewed. The page's console recomputes 52 arithmetic claims from declared inputs; it does not check the inputs or the models. Ledger: 102 rows in claim_ledger.csv.</p>
 </section>
 <section>
   <div class="kicker teal">CITATION AUDIT</div>
@@ -565,9 +565,13 @@
     <summary><span class="tag res">RESOLVED</span>C2-R7 · MAJOR/MINOR · Labels and attributions</summary>
     <div class="body">The Stim+PyMatching preprint (S7) and the two reviewer-read preprints (S6) are now OPEN-UNVERIFIED; credit added for earlier code-capacity results (Marks 2017); the qubit control is described with the decoder actually used; the Sdim preprint is no longer called circuit-level; storage-only scope stated.</div>
   </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C2-R8 · The qutrit decoder&#x27;s shortfall was overstated, and the 1.4x tolerance was unresolved</summary>
+    <div class="body">A larger comparison (2,316 runs at distance 7) put the qutrit decoder about 5% behind the exact one (93 against 88 failures), not the 15 against 11 of the first 400 runs; an extended decoder that also builds four-defect trees reached 91. 60,000 extra qubit and 6,000 extra five-level runs at distance 9 resolved the tolerance: 1.46 (95% range 1.39 to 1.52).</div>
+  </details>
   <details class="finding">
-    <summary><span class="tag open">OPEN</span>OPEN · Decoders unchecked at distance 9, qutrit decoder known to fall short</summary>
-    <div class="body">The production decoders were compared with the exact decoder at distances 3 to 7 only, with 60 runs at distance 7 for five levels. A better qutrit decoder is the most direct improvement.</div>
+    <summary><span class="tag open">OPEN</span>OPEN · Decoders unchecked at distance 9</summary>
+    <div class="body">The production decoders were compared with the exact decoder at distances 3 to 7 only, with 60 runs at distance 7 for five levels.</div>
   </details>
   <details class="finding">
     <summary><span class="tag open">OPEN</span>OPEN · The revision has not been re-reviewed</summary>
@@ -584,7 +588,7 @@
     <li><b>Second pass</b><span>23 load-bearing numbers re-read from primary sources: 3 corrected, 5 caveats.</span></li>
     <li><b>First draft and models</b><span>An equal-resource QKD model and a toy qudit surface-code model; 29 arithmetic checks.</span></li>
     <li><b>Hostile review</b><span>14 major, 19 minor findings, including a wrong mode count that overturned the first draft's headline.</span></li>
-    <li><b>Third pass and revision</b><span>17 new or disputed sources checked (6 corrected); models rebuilt; thesis restated; 54 arithmetic checks.</span></li>
+    <li><b>Third pass and revision</b><span>17 new or disputed sources checked (6 corrected); models rebuilt; thesis restated; 52 arithmetic checks.</span></li>
     <li><b>Chapter 2 (16 December)</b><span>A circuit-level qudit surface-code simulator and decoders written in one session; an independent code-and-novelty review withdrew three early claims; corrected decoders; sweeps of about 1,400 jobs across q = 2, 3, 5 and distances 3 to 9 on two CPU cores.</span></li>
     <li><b>Human review</b><span>Not yet done.</span></li>
   </ol>
@@ -814,6 +818,7 @@ const lab = {
   V: ["VERIFIED — primary source", "v"],
   T: ["VERIFIED — triangulated \u00d73", "v"],
   F: ["FLAGGED — check before submission", "fl"],
+  P: ["VERIFIED READING — preprint, not peer reviewed", "fl"],
   P: ["VERIFIED READING — preprint, not peer reviewed", "fl"],
   P: ["VERIFIED READING — preprint, not peer reviewed", "fl"],
   P: ["VERIFIED READING — preprint, not peer reviewed", "fl"],

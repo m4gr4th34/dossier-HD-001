@@ -862,6 +862,14 @@ class Fast4VDecoder(FastSteinerDecoder):
     junction; irreducible neutral 4-groups through the cheaper of a one-junction star and,
     for each pair split, two junctions placed at each pair's own best meeting point
     (an upper bound on the exact two-junction tree)."""
+    irreducible_only = True
+    _alt = None
+
+    def _two_junction(self, f1, f2, dNN):
+        """Heuristic: each pair meets at its own cheapest point; upper bound."""
+        m = len(f1); w1 = f1.argmin(1); w2 = f2.argmin(1)
+        return f1[np.arange(m), w1] + f2[np.arange(m), w2] + dNN[w1, w2], w1, w2
+
     def decode_one(self, D):
         e, q, B = self.e, self.e.q, self.e.ndet
         if q == 2:
@@ -901,8 +909,9 @@ class Fast4VDecoder(FastSteinerDecoder):
                     if not close[b, c]: continue
                     ds = nb[i2 + 1:]; ds = ds[close[b, ds] & close[c, ds]]
                     if len(ds) == 0: continue
-                    ok = ((ch[a] + ch[b] + ch[c] + ch[ds]) % q == 0) & ((ch[a] + ch[b]) % q != 0) \
-                         & ((ch[a] + ch[c]) % q != 0) & ((ch[a] + ch[ds]) % q != 0)
+                    ok = (ch[a] + ch[b] + ch[c] + ch[ds]) % q == 0
+                    if self.irreducible_only:
+                        ok = ok & ((ch[a] + ch[b]) % q != 0) & ((ch[a] + ch[c]) % q != 0) & ((ch[a] + ch[ds]) % q != 0)
                     for d in ds[ok]: quad.append((a, b, c, d))
         if quad:
             Q = np.array(quad); m = len(Q)
@@ -910,14 +919,23 @@ class Fast4VDecoder(FastSteinerDecoder):
             ws = star.argmin(1); best = star[np.arange(m), ws]
             bw1 = ws.copy(); bw2 = ws.copy(); bsp = np.zeros(m, dtype=np.int64)
             splits = [((0, 1), (2, 3)), ((0, 2), (1, 3)), ((0, 3), (1, 2))]
+            dk4 = dist[np.ix_(nz, nz)]
+            alt = dB[Q].sum(1)
+            for (x, y), (u, v) in splits:
+                for (s1, s2), (o1, o2) in (((x, y), (u, v)), ((u, v), (x, y))):
+                    nn = (ch[Q[:, s1]] + ch[Q[:, s2]]) % q == 0
+                    pc = dk4[Q[:, s1], Q[:, s2]]
+                    oo = (ch[Q[:, o1]] + ch[Q[:, o2]]) % q == 0
+                    alt = np.where(nn, np.minimum(alt, pc + dB[Q[:, o1]] + dB[Q[:, o2]]), alt)
+                    alt = np.where(nn & oo, np.minimum(alt, pc + dk4[Q[:, o1], Q[:, o2]]), alt)
+            self._alt = alt
             for si, ((x, y), (u, v)) in enumerate(splits):
                 f1 = dN[Q[:, x]] + dN[Q[:, y]]; f2 = dN[Q[:, u]] + dN[Q[:, v]]
-                w1 = f1.argmin(1); w2 = f2.argmin(1)
-                c = f1[np.arange(m), w1] + f2[np.arange(m), w2] + dist[w1, w2]
+                c, w1, w2 = self._two_junction(f1, f2, dist[:N, :N])
                 better = c < best
                 best = np.where(better, c, best); bw1 = np.where(better, w1, bw1)
                 bw2 = np.where(better, w2, bw2); bsp = np.where(better, si, bsp)
-            g = best < dB[Q].sum(1)
+            g = best < alt - 1e-9     # alt == sum of boundary costs for irreducible groups
             for qi in np.nonzero(g)[0]:
                 (x, y), (u, v) = splits[bsp[qi]]
                 M = Q[qi]; w1, w2 = int(bw1[qi]), int(bw2[qi])
@@ -930,3 +948,48 @@ class Fast4VDecoder(FastSteinerDecoder):
             return FastSteinerDecoder.decode_one(self, D)
         finally:
             self._hook_extra = None
+
+
+import ctypes as _ct, os as _os
+_TJ = None
+def _load_tj():
+    """C helper for Fast4GDecoder (build once: gcc -O3 -shared -fPIC -o libtj.so tj.c)."""
+    global _TJ
+    if _TJ is None:
+        _TJ = _ct.CDLL(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "libtj.so"))
+        _TJ.tj.restype = None
+    return _TJ
+
+
+class Fast4GDecoder(Fast4VDecoder):
+    """Fast4VDecoder with every charge-neutral 4-group, not only irreducible ones, and
+    the exact two-junction tree for each pair split.  A neutral 4-group that splits into
+    two neutral pairs can still be cheaper as one tree whose central segment carries the
+    non-zero charge of another split, e.g. qutrit charges {1,1 | 2,2}; for q = 3 no
+    irreducible 4-groups exist, so these are the only 4-groups.
+    Exactness-preserving pruning: a split is refined only if its lower bound
+    min f1 + min f2 beats both the heuristic tree and the cheapest cover of the same four
+    defects by singles to the boundary and neutral pairs (a group no cheaper than that
+    cover is never needed); junctions are restricted to nodes that can still beat it."""
+    irreducible_only = False
+
+    def _two_junction(self, f1, f2, dNN):
+        m, N = f1.shape
+        r = np.arange(m)
+        h1 = f1.argmin(1); h2 = f2.argmin(1)
+        c = f1[r, h1] + f2[r, h2] + dNN[h1, h2]; w1 = h1.copy(); w2 = h2.copy()
+        lb = f1[r, h1] + f2[r, h2]
+        bound = np.minimum(c, self._alt) if self._alt is not None else c
+        idx = np.ascontiguousarray(np.nonzero(lb < bound - 1e-9)[0], dtype=np.int64)
+        if len(idx):
+            f1c = np.ascontiguousarray(f1, dtype=np.float64); f2c = np.ascontiguousarray(f2, dtype=np.float64)
+            dc = np.ascontiguousarray(dNN, dtype=np.float64)
+            c = np.ascontiguousarray(c, dtype=np.float64)
+            w1 = np.ascontiguousarray(w1, dtype=np.int64); w2 = np.ascontiguousarray(w2, dtype=np.int64)
+            P = lambda x: x.ctypes.data_as(_ct.c_void_p)
+            _load_tj().tj(len(idx), P(idx), N, P(f1c), P(f2c), P(dc), P(c), P(w1), P(w2))
+        return c, w1, w2
+
+    def decode_one(self, D):
+        self._D = D
+        return super().decode_one(D)

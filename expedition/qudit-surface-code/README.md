@@ -33,3 +33,19 @@ Revisions after the Chapter 2 hostile review (verification/redteam_chapter2.md):
 - t22.py: production decoders against the exact decoder at distance 7 (qutrit FastSteiner 15 vs exact 11 failures in
   400 runs; five-level Fast4V 2 vs 2 in 60 runs).
 - t4.py / t5.py exercise the old iterated-matching decoder only.
+
+Second revision (16 Dec, evening):
+- Fast4GDecoder (qudit_surface.py): every charge-neutral 4-group, with the exact two-junction tree.
+  The exact decoder sometimes joins four qutrit defects in one tree although their charges could be
+  paired ({1,1 | 2,2}: the shared segment carries charge 2). Its inner search is in C (tj.c; build
+  with `gcc -O3 -shared -fPIC -o libtj.so tj.c`; loaded only when Fast4GDecoder is used).
+  Fast4VDecoder output is unchanged from the published version (checked run for run at distances 5 and 7).
+- t25.py: FastSteiner vs Fast4G vs exact on qutrits, distance 7, p = 0.008, seeds 101 and 102:
+  2,316 runs, failures 93 / 91 / 88. The qutrit decoder understates qutrits by about 5%; the earlier
+  15 vs 11 (400 runs) was a small-sample overstatement. No qutrit re-sweep was run.
+- sweep5.py -> results5.jsonl: 60,000 extra qubit runs (p = 0.005, 0.006) and 6,000 extra five-level
+  runs (p = 0.006, 0.007, 0.008), all at distance 9, independent seeds (chunk indices from 1000).
+  agg4.py now reads results2, results3 and results5.
+- tol.py -> tolerance.json: power-law fit of five-level distance-9 failure (p = 0.005-0.009) against
+  the qubit's per-bit failure at p = 0.005; tolerance 1.46 (95% 1.39-1.52, parametric bootstrap).
+- t23.py / t24.py: diagnosis of decoder disagreements (cost per connected piece of the exact correction).

@@ -42,11 +42,11 @@ F1,"Forecast ~15% (proposed, awaiting author sign-off): by 2028-12-31 a peer-rev
 F2,"Forecast ~20% (proposed, awaiting author sign-off): by 2028-12-31 a peer-reviewed two-qudit entangling gate with d>=4 acting on all d levels at average gate fidelity >=99.5% by RB or interleaved RB",FORECAST,signpost 2028-12-31,OPEN-UNVERIFIED
 F3,"Forecast ~20% (proposed, awaiting author sign-off): by 2029-12-31 a peer-reviewed logical qudit (d>=3) in a stabiliser code family at two or more distances, logical error per round lower at larger distance beyond stated uncertainty",FORECAST,signpost 2029-12-31,OPEN-UNVERIFIED
 S0,No earlier circuit-level qudit surface-code study at several code distances was found (closest: five-qudit code at distance 3; phenomenological and foliated studies),DERIV,AI literature searches 2026-12-16 (author session and independent reviewer); absence of evidence,OPEN-UNVERIFIED
-S1,"Decoder checks on identical runs vs exact integer-program decoder: five-level Fast4V 47 vs 47 (d=3), 15 vs 16 (d=5), 2 vs 2 on 60 runs (d=7); qutrit FastSteiner 15 vs 11 on 400 runs (d=7, understates qutrits); weaker-decoder five-level sweep showed no threshold",DERIV,"expedition/qudit-surface-code (qudit_surface.py version 8f4d9ea52d for q=5, 5f0a889483 for q=2,3; results2.jsonl, results3.jsonl, agg4.py, final_table.json, crossings.json); t15.py, t19.py, t22.py",OPEN-CAVEATED
+S1,"Decoder checks on identical runs vs exact integer-program decoder: five-level Fast4V 47 vs 47 (d=3), 15 vs 16 (d=5), 2 vs 2 on 60 runs (d=7); qutrit FastSteiner 93 vs 88 on 2,316 runs (d=7, about 5% more), extended Fast4G 91; weaker-decoder five-level sweep showed no threshold",DERIV,"expedition/qudit-surface-code (qudit_surface.py; results2.jsonl, results3.jsonl, results5.jsonl, agg4.py, tol.py, final_table.json, crossings.json, tolerance.json); t23.py, t25.py",OPEN-CAVEATED
 S2,Simulator control: qubit crossings 0.66-0.76%; consistent with ~0.7-0.8% (arXiv:2605.30765); qubit decoder matched PyMatching on identical runs (AI reviewer),DERIV,"expedition/qudit-surface-code (qudit_surface.py version 8f4d9ea52d for q=5, 5f0a889483 for q=2,3; results2.jsonl, results3.jsonl, agg4.py, final_table.json, crossings.json)",OPEN-CAVEATED
 S3,"d=3 vs d=9 crossings: qubit 0.74% (95% 0.59-0.79), qutrit 0.85% (0.78-0.93), five-level 0.97% (0.90 to >1.0); five-level gain ~30% resolved, qutrit ~15% marginal",DERIV,"expedition/qudit-surface-code (qudit_surface.py version 8f4d9ea52d for q=5, 5f0a889483 for q=2,3; results2.jsonl, results3.jsonl, agg4.py, final_table.json, crossings.json); parametric bootstrap per point",OPEN-CAVEATED
-S4,"At p=0.8%: five-level 3.96% (d=3) to 1.50% (d=9); qubit 3.69% to 4.87%. At p=0.5%, d=9: qubit 0.53%, qutrit 0.20%, five-level 0/1000",DERIV,"expedition/qudit-surface-code (qudit_surface.py version 8f4d9ea52d for q=5, 5f0a889483 for q=2,3; results2.jsonl, results3.jsonl, agg4.py, final_table.json, crossings.json); verify_numbers.py",OPEN-CAVEATED
-S5,"Equal distance 9: five-level at 0.7% gives 0.43% per bit vs qubit 0.53% at 0.5% (1.4x tolerance suggested, intervals overlap); qutrit already worse at 1.2x; Hrmo gates in model terms ~2.9x (qutrit), ~13x (five-level)",DERIV,"expedition/qudit-surface-code (qudit_surface.py version 8f4d9ea52d for q=5, 5f0a889483 for q=2,3; results2.jsonl, results3.jsonl, agg4.py, final_table.json, crossings.json); equal-distance, statistically unresolved",OPEN-CAVEATED
+S4,"At p=0.8%: five-level 3.96% (d=3) to 2.17% (d=9); qubit 3.69% to 4.87%. At p=0.5%, d=9: qubit 172/31,500 = 0.55%, qutrit 3/1,500, five-level 0/1,000",DERIV,"expedition/qudit-surface-code (qudit_surface.py; results2.jsonl, results3.jsonl, results5.jsonl, agg4.py, tol.py, final_table.json, crossings.json, tolerance.json)",OPEN-CAVEATED
+S5,"Equal distance 9, qubit reference 0.55% per bit at p=0.5%: five-level tolerance 1.46x (95% 1.39-1.52, power-law fit, deviance p=0.17); direct check five-level 26/3,000 at 0.7% = 0.37% per bit vs 38 expected (P=0.026); qutrit already worse at 1.2x; Hrmo gates in model terms ~2.9x (qutrit), ~13x (five-level)",DERIV,"expedition/qudit-surface-code (qudit_surface.py; results2.jsonl, results3.jsonl, results5.jsonl, agg4.py, tol.py, final_table.json, crossings.json, tolerance.json); parametric bootstrap, 2000 resamples",OPEN-CAVEATED
 S6,"Watson, Anwar, Browne arXiv:1411.3028 (phenomenological qudit decoder); Üstün, Devitt, Saied arXiv:2607.13784 (foliated qudit toric code)",CITE,read by AI reviewers 2026-12-16; preprint status of 2607.13784,OPEN-UNVERIFIED
 S7,"Stim+PyMatching rotated surface code crossing ~0.7-0.8% under circuit-level depolarizing noise (arXiv:2605.30765, preprint)",CITE,full text read by AI reviewer 2026-12-16; preprint,OPEN-UNVERIFIED
 N01,Ceiling: at 10 dB a fibre carries at most 0.152 secret bits per mode,NUM,verification/verify_numbers.py numeric #1 (expr: -ln(1-0.1)/ln(2)),VERIFIED
@@ -80,26 +80,24 @@ N28,"Model: four cores, same four detectors, ideal detectors: alphabet 1.13 time
 N29,"Model: same comparison, 1.16 times at 20 dB",NUM,verification/verify_numbers.py numeric #29 (expr: 1.504e7/1.298e7),VERIFIED
 N30,"Model: 20 ns dead time, alphabet 1.84 times at 2 dB",NUM,verification/verify_numbers.py numeric #30 (expr: 1.978e8/1.075e8),VERIFIED
 N31,"Model: 20 ns dead time, 1.24 times at 20 dB",NUM,verification/verify_numbers.py numeric #31 (expr: 1.363e7/1.097e7),VERIFIED
-N32,Hardware: two-qudit gate error rises almost sixteen-fold from d = 2 to d = 5,NUM,verification/verify_numbers.py numeric #32 (expr: (1-0.937)/(1-0.996)),VERIFIED
-N33,Hardware: two-qudit gate error at d = 3 is 3.3 times the qubit case,NUM,verification/verify_numbers.py numeric #33 (expr: (1-0.987)/(1-0.996)),VERIFIED
-N34,Hardware: two-qudit gate error at d = 4 is 7.5 times the qubit case,NUM,verification/verify_numbers.py numeric #34 (expr: (1-0.970)/(1-0.996)),VERIFIED
-N35,Hardware: transmon relaxation time falls almost five-fold from the lowest to the ninth transition,NUM,verification/verify_numbers.py numeric #35 (expr: 64/13),VERIFIED
-N36,"GKP: qutrit protected lifetime per bit is 1,404 bit-µs",NUM,verification/verify_numbers.py numeric #36 (expr: 886*ln(3)/ln(2)),VERIFIED
-N37,"GKP: ququart protected lifetime per bit is 1,240 bit-µs",NUM,verification/verify_numbers.py numeric #37 (expr: 620*2),VERIFIED
-N38,GKP: protected lifetime falls 2.5-fold from qubit to ququart,NUM,verification/verify_numbers.py numeric #38 (expr: 1537/620),VERIFIED
-N39,"Sim: five-level failure at 0.8%, distance 3: 793 of 20,000 runs = 3.96%",NUM,verification/verify_numbers.py numeric #39 (expr: 793/20000*100),VERIFIED
-N40,"Sim: five-level failure at 0.8%, distance 9: 15 of 1,000 runs = 1.50%",NUM,verification/verify_numbers.py numeric #40 (expr: 15/1000*100),VERIFIED
-N41,"Sim: qubit failure at 0.8% rises from 3.69% (738/20,000) at distance 3",NUM,verification/verify_numbers.py numeric #41 (expr: 738/20000*100),VERIFIED
-N42,"Sim: to 4.87% (73/1,500) at distance 9",NUM,verification/verify_numbers.py numeric #42 (expr: 73/1500*100),VERIFIED
-N43,"Sim: qubit distance 9 at 0.5%: 8 of 1,500 runs = 0.53%",NUM,verification/verify_numbers.py numeric #43 (expr: 8/1500*100),VERIFIED
-N44,"Sim: qutrit distance 9 at 0.5%: 3 of 1,500 runs = 0.20%",NUM,verification/verify_numbers.py numeric #44 (expr: 3/1500*100),VERIFIED
-N45,Sim: five-level crossing 0.97% is about 30% above the qubit's 0.74%,NUM,verification/verify_numbers.py numeric #45 (expr: 0.0097/0.0074),VERIFIED
-N46,Sim: qutrit crossing 0.85% is about 15% above the qubit's 0.74%,NUM,verification/verify_numbers.py numeric #46 (expr: 0.0085/0.0074),VERIFIED
-N47,Bits: a qutrit stores 1.58 bits,NUM,verification/verify_numbers.py numeric #47 (expr: ln(3)/ln(2)),VERIFIED
-N48,Bits: a five-level qudit stores 2.32 bits,NUM,verification/verify_numbers.py numeric #48 (expr: ln(5)/ln(2)),VERIFIED
-N49,"Target: five-level at 0.7%, distance 9: 10 of 1,000 runs = 1.00%, 0.43% per stored bit",NUM,verification/verify_numbers.py numeric #49 (expr: (10/1000*100)/(ln(5)/ln(2))),VERIFIED
-N50,Target: 0.7% is 1.4 times 0.5%,NUM,verification/verify_numbers.py numeric #50 (expr: 0.007/0.005),VERIFIED
-N51,"Target: qutrit at 0.6%, distance 9: 1.13% per run is 0.71% per bit",NUM,verification/verify_numbers.py numeric #51 (expr: (17/1500*100)/(ln(3)/ln(2))),VERIFIED
-N52,Hardware: qutrit two-qudit gate error in model terms is about 2.9 times the qubit's (average infidelity x (D+1)/D),NUM,verification/verify_numbers.py numeric #52 (expr: ((1-0.987)*10/9)/((1-0.996)*5/4)),VERIFIED
-N53,Hardware: five-level two-qudit gate error in model terms is about 13 times the qubit's,NUM,verification/verify_numbers.py numeric #53 (expr: ((1-0.937)*26/25)/((1-0.996)*5/4)),VERIFIED
-N54,Hardware: about ten times beyond the 1.4x tolerance,NUM,verification/verify_numbers.py numeric #54 (expr: (((1-0.937)*26/25)/((1-0.996)*5/4))/1.4),VERIFIED
+N32,"GKP: qutrit protected lifetime per bit is 1,404 bit-µs",NUM,verification/verify_numbers.py numeric #32 (expr: 886*ln(3)/ln(2)),VERIFIED
+N33,"GKP: ququart protected lifetime per bit is 1,240 bit-µs",NUM,verification/verify_numbers.py numeric #33 (expr: 620*2),VERIFIED
+N34,GKP: protected lifetime falls 2.5-fold from qubit to ququart,NUM,verification/verify_numbers.py numeric #34 (expr: 1537/620),VERIFIED
+N35,"Sim: five-level failure at 0.8%, distance 3: 793 of 20,000 runs = 3.96%",NUM,verification/verify_numbers.py numeric #35 (expr: 793/20000*100),VERIFIED
+N36,"Sim: five-level failure at 0.8%, distance 9: 65 of 3,000 runs = 2.17%",NUM,verification/verify_numbers.py numeric #36 (expr: 65/3000*100),VERIFIED
+N37,"Sim: qubit failure at 0.8% rises from 3.69% (738/20,000) at distance 3",NUM,verification/verify_numbers.py numeric #37 (expr: 738/20000*100),VERIFIED
+N38,"Sim: to 4.87% (73/1,500) at distance 9",NUM,verification/verify_numbers.py numeric #38 (expr: 73/1500*100),VERIFIED
+N39,"Sim: qubit distance 9 at 0.5%: 172 of 31,500 runs = 0.55%",NUM,verification/verify_numbers.py numeric #39 (expr: 172/31500*100),VERIFIED
+N40,"Sim: qutrit distance 9 at 0.5%: 3 of 1,500 runs = 0.20%",NUM,verification/verify_numbers.py numeric #40 (expr: 3/1500*100),VERIFIED
+N41,Sim: five-level crossing 0.97% is about 30% above the qubit's 0.74%,NUM,verification/verify_numbers.py numeric #41 (expr: 0.0097/0.0074),VERIFIED
+N42,Sim: qutrit crossing 0.85% is about 15% above the qubit's 0.74%,NUM,verification/verify_numbers.py numeric #42 (expr: 0.0085/0.0074),VERIFIED
+N43,Sim: qutrit decoder fails about 5% more than exact at distance 7 (93 vs 88),NUM,verification/verify_numbers.py numeric #43 (expr: 93/88),VERIFIED
+N44,Bits: a qutrit stores 1.58 bits,NUM,verification/verify_numbers.py numeric #44 (expr: ln(3)/ln(2)),VERIFIED
+N45,Bits: a five-level qudit stores 2.32 bits,NUM,verification/verify_numbers.py numeric #45 (expr: ln(5)/ln(2)),VERIFIED
+N46,"Target: five-level at 0.7%, distance 9: 26 of 3,000 runs = 0.87% per run",NUM,verification/verify_numbers.py numeric #46 (expr: 26/3000*100),VERIFIED
+N47,Target: that is 0.37% per stored bit,NUM,verification/verify_numbers.py numeric #47 (expr: (26/3000*100)/(ln(5)/ln(2))),VERIFIED
+N48,Target: equal per-bit failure would predict about 38 five-level failures,NUM,verification/verify_numbers.py numeric #48 (expr: 3000*(172/31500)*ln(5)/ln(2)),VERIFIED
+N49,"Target: qutrit at 0.6%, distance 9: 1.13% per run is 0.71% per bit",NUM,verification/verify_numbers.py numeric #49 (expr: (17/1500*100)/(ln(3)/ln(2))),VERIFIED
+N50,Hardware: qutrit two-qudit gate error in model terms is about 2.9 times the qubit's (average infidelity x (D+1)/D),NUM,verification/verify_numbers.py numeric #50 (expr: ((1-0.987)*10/9)/((1-0.996)*5/4)),VERIFIED
+N51,Hardware: five-level two-qudit gate error in model terms is about 13 times the qubit's,NUM,verification/verify_numbers.py numeric #51 (expr: ((1-0.937)*26/25)/((1-0.996)*5/4)),VERIFIED
+N52,Hardware: about nine times beyond the 1.46x tolerance,NUM,verification/verify_numbers.py numeric #52 (expr: (((1-0.937)*26/25)/((1-0.996)*5/4))/1.46),VERIFIED
