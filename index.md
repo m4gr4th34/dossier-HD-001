@@ -4,7 +4,7 @@ An Open Dossier · **HD-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**Chapter 1: the accounting. Working draft, produced by an AI system and not yet reviewed by the author; revised once after a hostile review.** A photon or an atom can carry more than one bit if it is given more than two states to choose from. For twenty years this idea has promised faster quantum key distribution and cheaper fault-tolerant quantum computers. This chapter tallies the costs. For key distribution it counts modes properly, with polarisation included, compares the best published experiments per mode, and models the comparison nobody has published: a large alphabet against qubits on the same modes and the same detectors. For computing it sets the theoretical gains of qudits against how fast measured errors grow with the number of levels. The chapter's thesis is a conjecture (ledger `T1`). Up to about four letters, an alphabet costs no modes; beyond that it costs modes, and so pays only where something else is scarcer: detections, photon pairs from a source with no clock, or quiet time. Today's four-letter links fall short of what the accounting allows, by about three times per mode. Qudit computers pay only if error per operation grows with the number of levels by less than a factor of roughly two to nine, depending on assumptions; no measured complete operation meets that bound. The page's script checks the arithmetic of 38 numeric claims; it checks the sums, not the inputs or the models. Three dated forecasts are proposed and await the author's sign-off.
+**Chapter 1: the accounting. Working draft, produced by an AI system and not yet reviewed by the author; revised once after a hostile review.** A photon or an atom can carry more than one bit if it is given more than two states to choose from. For twenty years this idea has promised faster quantum key distribution and cheaper fault-tolerant quantum computers. This chapter tallies the costs. For key distribution it counts modes properly, with polarisation included, compares the best published experiments per mode, and models the comparison nobody has published: a large alphabet against qubits on the same modes and the same detectors. For computing it sets the theoretical gains of qudits against how fast measured errors grow with the number of levels. The chapter's thesis is a conjecture (ledger `T1`). Up to about four letters, an alphabet costs no modes; beyond that it costs modes, and so pays only where something else is scarcer: detections, photon pairs from a source with no clock, or quiet time. Today's four-letter links fall short of what the accounting allows, by about three times per mode. Qudit computers pay only if error per operation grows with the number of levels by less than a factor of roughly two to nine, depending on assumptions; no measured complete operation meets that bound. The page's script checks the arithmetic of 54 numeric claims; it checks the sums, not the inputs or the models. Three dated forecasts are proposed and await the author's sign-off. **Chapter 2 (new, working draft)** runs what appears to be the first circuit-level simulation of qudit surface codes at several sizes, with decoders built for qudits. Five-level codes tolerated about 30% more noise than qubit codes; qutrits probably somewhat more, by an amount the decoder may understate. The simulation suggests five-level gates would need to come within roughly 1.4 times the qubit's error to pay, where today's best measured five-level gate is about ten times further off.
 
 ## Avenues
 
@@ -24,6 +24,9 @@ An Open Dossier · **HD-001**
 | A logical qutrit, fault-tolerantly encoded | A preprint reports 81 logical qutrit operations at 99.23% average fidelity and a fault-tolerant magic state at 96%. Not yet peer reviewed; no break-even comparison shown. | OPEN-UNVERIFIED | — | tirler2026 |
 | Model: break-even error growth of about two to nine times | In this dossier's toy model, qudits stop saving devices once error per operation grows, relative to qubits, by more than about 1.5–3.3 times (no threshold gain) or 2.4–8.7 times (thresholds rising as the theoretical bound) across d = 3 to 16. Measured two-ion gate errors exceed every line. | OPEN-CAVEATED | — | hrmo2023, champion2025 |
 | Thesis: alphabets are free per mode up to four letters, and pay beyond only where modes are not scarce | This dossier's conjecture, including that qudits pay only if per-operation error grows more slowly than the break-even rate. Untested as stated; a first draft stated it differently and was corrected after review. | OPEN-UNVERIFIED | — | alikhan2007, zhong2015, hrmo2023 |
+| Simulation: five-level codes tolerate about 30% more circuit noise | This dossier's circuit-level simulation, distances 3 to 9: the distance-9 code stops beating distance 3 at 0.74% for qubits, 0.85% for qutrits and 0.97% for five-level qudits. At 0.8% error, five-level failure falls from 3.96% to 1.50% as the code grows while qubit failure rises. | OPEN-CAVEATED | — | stack2026 |
+| Qudit codes need decoders that see groups | Pairing decoders cannot see qudit defects that cancel only in groups. A decoder that selects pairs, triples and (for five levels) quadruples joined at junctions came close to an exact decoder; with a weaker decoder the five-level threshold disappeared. | OPEN-CAVEATED | — | anwar2014, watson2015 |
+| Suggested target: five-level gates within about 1.4 times the qubit's error | At distance 9, five-level operations 1.4 times as error-prone as qubit operations gave lower failure per stored bit in the simulation, but the run counts leave this unresolved. The best measured five-level two-qudit gate is about 13 times the qubit's error in the simulation's terms. | OPEN-CAVEATED | — | hrmo2023 |
 | F1 (proposed) — a large-alphabet link overtakes the qubit records per mode | By 2028-12-31, a peer-reviewed prepare-and-measure link with four or more letters and a composable finite-key proof beats Li 2023 or Grünenfelder 2023 in key per second per spatial mode and wavelength channel, within 1 dB of loss. Drafted by AI; not yet adopted by the author. | FORECAST | ~15% by 2028-12-31 | li2023, islam2017 |
 | F2 (proposed) — a four-level two-qudit gate at 99.5% | By 2028-12-31, a peer-reviewed entangling gate between two qudits with d ≥ 4, acting on all d levels, at average gate fidelity ≥ 99.5% by randomised benchmarking. Drafted by AI; not yet adopted by the author. | FORECAST | ~20% by 2028-12-31 | hrmo2023 |
 | F3 (proposed) — a logical qudit suppresses errors with code size | By 2029-12-31, a peer-reviewed logical qudit (d ≥ 3) in a stabiliser code family at two or more distances, with lower logical error per round at the larger distance beyond its stated uncertainty. Drafted by AI; not yet adopted by the author. | FORECAST | ~20% by 2029-12-31 | tirler2026, brock2025 |
@@ -73,8 +76,24 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] GKP: qutrit protected lifetime per bit is 1,404 bit-µs
 - [PASS] GKP: ququart protected lifetime per bit is 1,240 bit-µs
 - [PASS] GKP: protected lifetime falls 2.5-fold from qubit to ququart
+- [PASS] Sim: five-level failure at 0.8%, distance 3: 793 of 20,000 runs = 3.96%
+- [PASS] Sim: five-level failure at 0.8%, distance 9: 15 of 1,000 runs = 1.50%
+- [PASS] Sim: qubit failure at 0.8% rises from 3.69% (738/20,000) at distance 3
+- [PASS] Sim: to 4.87% (73/1,500) at distance 9
+- [PASS] Sim: qubit distance 9 at 0.5%: 8 of 1,500 runs = 0.53%
+- [PASS] Sim: qutrit distance 9 at 0.5%: 3 of 1,500 runs = 0.20%
+- [PASS] Sim: five-level crossing 0.97% is about 30% above the qubit's 0.74%
+- [PASS] Sim: qutrit crossing 0.85% is about 15% above the qubit's 0.74%
+- [PASS] Bits: a qutrit stores 1.58 bits
+- [PASS] Bits: a five-level qudit stores 2.32 bits
+- [PASS] Target: five-level at 0.7%, distance 9: 10 of 1,000 runs = 1.00%, 0.43% per stored bit
+- [PASS] Target: 0.7% is 1.4 times 0.5%
+- [PASS] Target: qutrit at 0.6%, distance 9: 1.13% per run is 0.71% per bit
+- [PASS] Hardware: qutrit two-qudit gate error in model terms is about 2.9 times the qubit's (average infidelity x (D+1)/D)
+- [PASS] Hardware: five-level two-qudit gate error in model terms is about 13 times the qubit's
+- [PASS] Hardware: about ten times beyond the 1.4x tolerance
 
-**TOTAL: 41 checks · 41 pass · 0 fail** — All checks pass — the arithmetic is internally consistent (inputs and models are not checked).
+**TOTAL: 57 checks · 57 pass · 0 fail** — All checks pass — the arithmetic is internally consistent (inputs and models are not checked).
 
 **CHAPTER 1 · THE ACCOUNTING**
 
@@ -236,6 +255,64 @@ The thesis does not explain everything. Its per-mode accounting assumes one phot
 
 > **REPORTED** — **Non-independent source, not used as a premise:** the Innsbruck QUDITS project's report to its funder, covering 2023 to mid-2025, states that the quality of local qudit operations does not fall with d, and that entangling error is largely independent of d [QUDITS ’25]. It gives no numbers. The only published two-qudit numbers from the same group, in section 09, show error growing steeply with d. The ordinary explanation is that the report describes a newer gate scheme whose results are not yet published. Nothing else in this chapter depends on it.
 
+**CHAPTER 2 · THE SIMULATION · WORKING DRAFT**
+
+## 13 A SIMULATION NOBODY HAD RUN
+
+The number that decides whether qudit computers pay had never been measured, even in simulation. That number is how much error a qudit surface code tolerates when its gates and measurements are noisy, round after round, as the code grows. Earlier studies established that qudit codes tolerate more noise when the checks themselves are perfect [Anwar ’14] [Marks ’17], or when only measurements are noisy [Watson ’15]. The one circuit-level qudit study found, with noisy gates and measurements, uses a five-qudit code at a single small size, too small to show a threshold [Keppens ’25].
+
+So this chapter built the simulation. It runs a storage experiment on the rotated surface code for qubits, qutrits and five-level qudits at code sizes (distances) 3, 5, 7 and 9. Every reset, gate and measurement is faulty at the same rate *p*, for as many rounds as the code distance. The code, the raw results and the tests are published with the dossier, so anyone can rerun every number below.
+
+> **OPEN-UNVERIFIED** — **Honest label:** that no earlier circuit-level qudit surface-code study at several distances exists is an absence of evidence from AI literature searches, ledger claim `S0`. A related 2026 preprint studies a foliated qudit toric code under noise close to measurement-only [Üstün ’26]. **Anyone who finds a prior circuit-level study gets named credit.**
+
+*The deciding number for qudit computers had not been simulated. This is a first draft of it.*
+
+## 14 THE DECODER PROBLEM
+
+A surface code is read through its defects (A defect is a check that reports something wrong. Errors create defects at the ends of chains of faults; the decoder's job is to guess which faults created the defects it sees, and undo them.). For qubits, errors leave defects in pairs, and the standard decoder pairs them up. For qudits each defect carries a charge, a number between 1 and one less than the number of levels. Three or more defects can then have charges that cancel only together: three faults meeting at one check leave three defects and no pair. That pairing does not carry over to qudits was noted in 2014 [Anwar ’14].
+
+This chapter's first attempt confirmed it the hard way. A pairing-based decoder made qudit codes look far worse than qubits, and a review traced the cause to the decoder, not the code. The fix had two steps. The first was an exact decoder that finds the cheapest set of faults consistent with the defects, solved as an integer program; it is correct but takes up to seconds per run. The second was a fast decoder built on what the exact one actually chooses. It considers single defects sent to the boundary, cancelling pairs, cancelling triples joined at a junction point, and pairs and triples sent to the boundary through a junction. For five-level qudits it also considers cancelling quadruples, because five-level charges often cancel only in fours. It then picks the cheapest combination that covers every defect.
+
+On identical runs, the five-level decoder matched the exact one closely: 47 failures against 47 at distance 3 and 15 against 16 at distance 5, about 70 times faster. At distance 7 only 60 runs could be compared, with 2 failures each. The qutrit decoder, which lacks the extra groups, was weaker than the exact one at distance 7: 15 failures against 11 in 400 runs. Decoding quality matters more for qudits than for qubits, and the qutrit results below probably understate what qutrit codes can do.
+
+> **OPEN-CAVEATED** — **Honest label:** the decoder comparisons, ledger claim `S1`, cover distances 3 to 7 with modest run counts. Even the exact decoder finds the cheapest correction, not the most likely one, so it is not the best possible decoder either. An earlier five-level sweep with the weaker decoder showed no threshold at all, so the five-level results depend heavily on the decoder; that sweep is published alongside the final one.
+
+*Qudit codes need decoders that see groups, not pairs. With one, the picture changes.*
+
+## 15 CHECKING THE SIMULATOR
+
+The qubit case is the control. With the group-selection decoder, which for qubits reduces to pairing, qubit codes of neighbouring sizes cross at error rates between 0.66% and 0.76%. An AI reviewer checked the qubit decoder against the standard pairing tool on identical runs and found the same failures within statistics. A 2026 study using the field's standard tools found a crossing of about 0.7 to 0.8% for this kind of noise [Stack ’26]. Two AI reviews checked the gate rules, the commuting checks and the code distance. Every single fault, and every set of up to three faults at distance 7, is corrected.
+
+*For qubits, the simulator reproduces the published threshold.*
+
+## 16 WHAT THE SIMULATION SHOWS
+
+The most robust measure here is where the distance-9 code stops beating the distance-3 code. For qubits that happens at 0.74% (95% range 0.59 to 0.79%), for qutrits at 0.85% (0.78 to 0.93%), and for five-level qudits at 0.97% (0.90% to above 1.0%). The five-level gain, about 30%, is clearly resolved. The qutrit gain, about 15%, is marginal, and its decoder probably understates it.
+
+At an error rate of 0.8%, qubit codes get worse as they grow: failure per run rises from 3.69% at distance 3 to 4.87% at distance 9. Five-level codes at the same error rate still get better, from 3.96% to 1.50%. Below threshold the difference compounds. At 0.5% error and distance 9, qubit codes failed in 8 of 1,500 runs (0.53%), qutrit codes in 3 of 1,500 (0.20%), and five-level codes in none of 1,000. Each qutrit also stores 1.58 bits, and each five-level qudit 2.32, in the same number of devices.
+
+*(figure: Does growing the code help? Distance 9 against distance 3 — Ratio of logical failure per run at code distance 9 to that at distance 3, for each kind of code, under uniform circuit-level depolarizing noise in this dossier’s simulator. Where a line crosses 1, growing the code stops helping: near 0.7% for qubits, near 0.8% for qutrits and near 1.0% for five-level qudits. Distance-9 points rest on 1,000 to 1,500 runs (the five-level point at 0.5% had no failures and is omitted) [OPEN-CAVEATED: holds within the simulated noise model and statistics].)*
+
+> **OPEN-CAVEATED** — **Honest label:** these results, ledger claims `S3` and `S4`, hold within the simulation's scope. That scope is uniform depolarizing noise at the same rate for every operation, one syndrome schedule, a storage experiment only, no leakage out of the qudit, and 1,000 to 1,500 runs per point at distance 9. Intervals come from resampling each point's failure count. Larger codes, more runs and better decoders would narrow them.
+
+*In this simulation, five-level surface codes tolerate about 30% more noise than qubit codes; qutrits probably somewhat more than qubits.*
+
+## 17 HOW CLEAN MUST QUDIT GATES BE?
+
+The question that matters is how much worse a qudit operation may be before the qudit code stops paying. At distance 9, a five-level code at 0.7% error failed in 10 of 1,000 runs, 0.43% per stored bit. That is below the qubit code's 0.53% per bit at 0.5% error. Five-level operations 1.4 times as error-prone as qubit operations would then still store bits more reliably, in fewer devices. But the run counts are small and the two per-bit ranges overlap, so the simulation suggests that tolerance without establishing it. For qutrits the indicated margin is thinner: at 0.6% error their per-bit failure, 0.71%, is already above the qubit's 0.53%.
+
+The hardware is far from even these margins. The only published two-qudit gate fidelities across several levels, from trapped ions, imply errors about 2.9 times the qubit gate's for qutrits and about 13 times for five levels, once converted to this simulation's error measure [Hrmo ’23]. They concern the entangling gate alone, while the simulation scales every operation together.
+
+> **OPEN-CAVEATED** — **Honest label:** the tolerance, ledger claim `S5`, compares codes of equal distance at a few simulated error rates; it is not optimised over code size, it is statistically unresolved, and it inherits every restriction of section 16. The conversion from the published average gate fidelity assumes uniform depolarizing gate noise. A simple scaling model that lets thresholds rise as the theoretical bound predicts gives more lenient tolerances than this simulation indicates.
+
+*We conjecture that five-level qudits become worth building only when their gates come within roughly 1.4 times the qubit's error. Today's best measured five-level gate is about ten times further away.*
+
+## 18 WHAT THIS CHAPTER DOES NOT YET SHOW
+
+It does not include leakage, crosstalk or noise that hits nearby levels more than distant ones, all of which real qudits suffer. It decodes the two error types separately, as the qubit baseline does, which leaves a known improvement unused for both. It uses one syndrome schedule and one experiment, storage of a single logical state. Its decoders are checked against the exact one at distances 3 to 7, not 9, and the qutrit decoder is known to fall short. Its thresholds are crossing points of codes up to distance 9, not extrapolations. Each of these is the next piece of work, and the published code is built to take it.
+
+*A first circuit-level answer: five-level codes earn their extra levels if their gates can be kept nearly as clean as qubits'. Better qudit decoders may matter as much as better hardware.*
+
 ## References
 
 - **Ali-Khan ’07** — Ali-Khan, Broadbent and Howell (2007). Encoded a key in the arrival times of energy-time entangled photon pairs from a continuous-wave source, with an alphabet of roughly 1,300 time slots: more than ten raw bits per pair at a high error rate, and about four bits per pair at 5% error with wider slots. The founding demonstration that a photon pair can carry many bits of key. No secure key rate was reported. *Phys. Rev. Lett. 98, 060503 (2007), DOI 10.1103/PhysRevLett.98.060503*
@@ -307,3 +384,11 @@ The thesis does not explain everything. Its per-mode accounting assumes one phot
 - **DeBry ’25** — DeBry, Meister, Valdes Martinez, Bruzewicz, Shi, Reens, McConnell, Chuang and Chiaverini (2025). Used six levels of one trapped ion to carry an error-corrected qubit beyond break-even, an example of many levels spent on redundancy rather than on a larger alphabet. *arXiv:2503.13908 (2025)*
 
 - **QUDITS ’25** — QUDITS project, Universität Innsbruck (ERC grant 101039522), periodic report (2025). The project's report to its funder, covering January 2023 to June 2025, states that local-operation quality does not fall with qudit dimension and that entangling error is largely independent of it. It gives no numbers. Recorded as the project's own claim. *CORDIS, cordis.europa.eu/project/id/101039522/reporting*
+
+- **Marks ’17** — Marks, Jochym-O’Connor and Gheorghiu (2017). Compared qudit colour and surface codes under code-capacity depolarizing noise (perfect checks): thresholds rise with qudit dimension, the colour code levelling off near 17.1% against 9.75% for qubits. *New J. Phys. 19, 113022 (2017), DOI 10.1088/1367-2630/aa939a, arXiv:1701.02335*
+
+- **Watson ’15** — Watson, Anwar and Browne (2015). A fast fault-tolerant decoder for qubit and qudit surface codes under noisy syndrome measurement (phenomenological noise), with thresholds that rise with qudit dimension; it notes that matching decoders do not carry over directly to qudits. *arXiv:1411.3028 (2014)*
+
+- **Üstün ’26** — Üstün, Devitt and Saied (2026). A preprint on a foliated qudit toric code under noise close to measurement-only, reporting thresholds of about 2.3%, 3.2% and 4.1% for dimensions 3, 5 and 7. Not a circuit-level surface-code study at several distances. *arXiv:2607.13784 (2026)*
+
+- **Stack ’26** — Authors of the preprint 'Real-Time Quantum Error Correction System Stack' (2026). A preprint that simulated rotated surface codes at distances 3 to 17 under circuit-level depolarizing noise with Stim and PyMatching and found a threshold crossing of about 0.7 to 0.8%, consistent with the 0.7 to 1.1% range it cites for this family of noise models. *arXiv:2605.30765 (2026)*

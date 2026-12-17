@@ -140,6 +140,7 @@ verification script, and its claim ledger all live here.
 - Second-pass verification: expedition/research_notes/second_pass_verification.md (3 corrections applied: Goss CZ vs CZ-dagger; Wang readout wording; Islam distance).
 - Verification debt (not re-read in second pass): Mirhosseini 2015 3% transmission, Marks 2017, Campbell 2014, Bulla 2023 key numbers, Zhou 2026 fibre loss.
 - Dossier-local machinery: claim vocabulary extended with ln (verify_numbers.py and skin/edition.html evalClaim), copied numeric-claims machinery and figures/qcwall.js from dossier-EUV-001.
+- Chapter 2 (working draft, sections 13-18 of the same page): circuit-level qudit surface-code simulation, code and data in expedition/qudit-surface-code/ (see its README for versions, decoders and superseded rows). Claims S0-S7; S0, S6, S7 OPEN-UNVERIFIED, S1-S5 OPEN-CAVEATED. Five-level gain ~30% resolved; qutrit ~15% marginal and its decoder (FastSteiner) is known to understate it (15 vs 11 failures against exact at d=7). Hostile review: verification/redteam_chapter2.md; code review: verification/review_chapter2_code.md.
 - Red-team state: see editions/dossier.source.html.
 
 ## Geography (three layers)

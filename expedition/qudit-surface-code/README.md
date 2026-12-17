@@ -1,0 +1,35 @@
+# Circuit-level qudit surface code simulator (Chapter 2 provenance)
+
+Everything needed to rerun Chapter 2's numbers on a laptop (Python 3, numpy, scipy, pymatching).
+
+- `qudit_surface.py` — rotated qudit surface code for prime q: layout and stabiliser coefficients,
+  non-interleaved syndrome circuit, uniform generalised-depolarizing circuit noise, Pauli-frame
+  simulator, detector graph built from unit faults, and decoders:
+  - `MILPDecoder` — exact minimum-weight Z_q chain (integer program). Slow; the reference.
+  - `FastSteinerDecoder` — group selection: singles to boundary, neutral pairs, pairs to boundary
+    through a junction, neutral triples through a junction; exact cover by a small ILP. Used for q = 2, 3.
+  - `Fast4VDecoder` — adds irreducible neutral 4-groups and non-neutral triples to boundary. Used for q = 5.
+  - `Experiment.decode` (iterated matching), `ClusterMILPDecoder`, `HybridDecoder`, `SteinerDecoder`,
+    `Fast4Decoder` — earlier variants kept for the record; the first three are known to be flawed.
+- `sweep2.py` (q = 2, 3; results2.jsonl also holds a superseded five-level sweep with the weaker FastSteinerDecoder, which shows no five-level threshold) and `sweep3.py` (q = 5, Fast4VDecoder): the sweeps; resumable, independent seed per chunk,
+  time-outs counted as failures, code version (hash) recorded per row.
+- `results2.jsonl`, `results3.jsonl`: raw results. `agg3.py` → `final_table.json`.
+- `t4.py`, `t5.py`: every single fault is corrected; random 2- and 3-fault sets.
+- `t15.py`, `t19.py`: fast decoders against the exact decoder on identical shots.
+- `review.md`: an independent AI code-and-novelty review of the first version (before the fast decoders),
+  including findings that withdrew three early claims.
+
+Known limitations: memory-Z experiment only; non-interleaved schedule; X and Z decoded separately
+(no Y correlations, as for the MWPM qubit baseline); uniform depolarizing noise per location (it gives
+qudit faults a higher chance of a harmful X part, which biases against qudits); no leakage; distance-9
+points have 1,000–1,500 shots; the fast decoders are near-exact, verified against the exact decoder at
+distance 5 (and spot-checked at 7), not at 9.
+
+Revisions after the Chapter 2 hostile review (verification/redteam_chapter2.md):
+- results3.jsonl keeps only unique chunks produced by code version 8f4d9ea52d; superseded rows (duplicates and an earlier
+  decoder version) are in results3_superseded_rows.jsonl. q = 2, 3 rows come from version 5f0a889483, which differs
+  from the current file only by later-appended decoder classes and a no-op hook.
+- agg4.py: deduplicated aggregation and parametric-bootstrap 95% intervals on crossing points (crossings.json).
+- t22.py: production decoders against the exact decoder at distance 7 (qutrit FastSteiner 15 vs exact 11 failures in
+  400 runs; five-level Fast4V 2 vs 2 in 60 runs).
+- t4.py / t5.py exercise the old iterated-matching decoder only.
